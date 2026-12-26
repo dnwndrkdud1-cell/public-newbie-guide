@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZmlCgHF9Lmm0F08LrCOj2R/CwbJOdAguRxoPEFjh448='; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14162b">
+<title>공공 팀장으로 산다는 것…</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="game">
+  <header>
+    <div class="brand"><canvas width="26" height="24" id="logo" aria-hidden="true"></canvas><h1>공공 팀장으로 산다는 것…</h1></div>
+    <div class="actions">
+      <button id="help" aria-label="조작법">?</button>
+      <button id="pause" aria-label="일시정지" title="일시정지 (Esc)" disabled><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="playfield">
+    <section class="room" aria-label="사무실">
+      <div class="clockbar">
+        <strong id="shift"></strong><span id="level"></span>
+        <span class="spacer"></span><span class="watch"></span><b id="timer">02:00</b>
+        <span class="divider"></span><span>해결 <b id="score">0</b></span><i id="shiftBar" aria-hidden="true"></i>
+      </div>
+      <div id="wire" data-role="boss"><canvas width="32" height="32" aria-hidden="true"></canvas><b></b><span></span><i aria-hidden="true"></i></div>
+      <div class="viewport" id="viewport">
+        <canvas id="office" width="576" height="384" tabindex="0" aria-label="사무실 지도. 방향키나 WASD로 이동하고 사고 한 칸 옆에서 스페이스로 대응합니다."></canvas>
+        <div id="toast" role="status" hidden></div>
+      </div>
+      <div id="prompt"></div>
+    </section>
+    <aside>
+      <section class="metrics" aria-label="팀 상태"></section>
+      <section id="dispatch">
+        <div class="dispatchHeading"><h2>긴급 호출</h2><span id="count"></span><small id="listHelp">눌러서 이동</small></div>
+        <div id="list"></div>
+      </section>
+      <section id="feed"><h2>인수인계 기록</h2><div id="log"></div></section>
+    </aside>
+    <div id="touch">
+      <div class="pad">
+        <button data-dir="up" aria-label="위">▲</button><button data-dir="left" aria-label="왼쪽">◀</button>
+        <button data-dir="right" aria-label="오른쪽">▶</button><button data-dir="down" aria-label="아래">▼</button>
+      </div>
+      <button id="action">대응</button>
+    </div>
+  </div>
+  <footer><span><kbd>WASD</kbd> 이동</span><span><kbd>Space</kbd> 대응</span><span><kbd>Esc</kbd> 일시정지</span><span class="spacer"></span><span id="seedTag"></span></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<noscript>게임을 실행하려면 자바스크립트를 켜 주세요.</noscript>
+<script type="module">if(location.protocol==='file:'){location.replace('./offline.html')}else{import('./game.js')}</script>
+</body></html>
