@@ -1,0 +1,2762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-etYjlQTioaBzNhGX+viA7wi96POWFFWIlXkU2gAYvxI='; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14162b">
+<title>우리회사 공공AX 도전!</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#0b1426;--bg:#19253e;--deep:#111d33;--line:#405675;--text:#f8f7ef;--sub:#b3c5df;--gold:#ffdb70;--mint:#65efd0;--red:#ff8a7c;--ice:#94cdff;--season:var(--ice);font:16px/1.45 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background-color:#0c1629;background-image:linear-gradient(90deg,#31426532 1px,transparent 1px),linear-gradient(#31426532 1px,transparent 1px);background-size:32px 32px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;font-weight:800;background:#263b58;border:2px solid var(--ink);border-radius:0;box-shadow:inset 0 2px #ffffff21,inset 0 -3px #0b14267d;transition:background .1s;user-select:none}
+button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:enabled:hover{background-color:#365477;filter:brightness(1.09)}}
+button:enabled:active,.pad .pressed{box-shadow:inset 0 3px #10132969;transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:-3px}
+canvas{image-rendering:pixelated;display:block;outline:none}
+h1,h2,h3,p{margin:0}
+h2,h3{font-size:17px;letter-spacing:-.04em;font-weight:900}
+[hidden]{display:none!important}
+small,.finePrint,.disclaimer{font-size:12px;color:var(--sub)}
+[data-season=spring]{--season:#ffb0c7}[data-season=summer]{--season:#78edc3}[data-season=fall]{--season:#ffb471}
+#game{width:min(1340px,96vw,calc(150svh - 136px));padding:10px 0 14px}
+header,.brand,.actions,.clockbar,footer,footer span,.dispatchHeading,.m-label,.dialogHeader,.row,.seed,.feedTop,.summaryInfo,.pins,.missionSteps{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 0 12px}
+#logo{width:52px;height:48px;margin-right:12px}
+h1{font-weight:1000;font-size:clamp(24px,2vw,32px);letter-spacing:-.075em;line-height:1.21;text-shadow:0 3px #3d5679,2px 4px var(--ink);white-space:nowrap}
+.yearline{color:var(--sub);font-size:13px;font-weight:700;letter-spacing:-.02em;margin-top:5px}
+.yearline span{color:var(--gold)}
+.actions{gap:7px}
+.actions button,.close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font:900 23px monospace;gap:4px}
+#pause i{width:5px;height:16px;background:var(--text)}
+.start #pause{display:none}
+.playfield{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,28%,378px);gap:16px;align-items:start}
+.room,aside,dialog{border:3px solid #060d1a;box-shadow:0 0 0 2px var(--line),0 7px 0 #070f20;background:var(--bg)}
+.room{min-width:0}
+.clockbar{position:relative;height:49px;padding:0 12px;font-size:14px;font-weight:700;gap:12px;background:linear-gradient(#324868 2px,#192941 2px);border-bottom:3px solid var(--ink)}
+#agenda,#grade,#timeline{box-shadow:none;border:0;background:transparent;padding:0;display:flex;align-items:center}
+#agenda{gap:10px;min-width:0;height:100%}
+#shift{font-size:19px;letter-spacing:-.05em;color:var(--season);white-space:nowrap}
+#theme{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrow{color:var(--sub)}
+#level{color:var(--sub);font-size:12px;white-space:nowrap}
+.spacer{flex:1}
+.watch{height:13px;width:13px;outline:2px solid var(--gold);position:relative;flex:none}
+.watch:before{content:"";display:block;width:4px;height:5px;border:solid var(--gold);border-width:0 0 2px 2px;margin:2px 5px}
+#timer,#score,#count,time,.m-label b,.gradeStamp,.axisRow b{font:900 22px/1.1 Consolas,monospace;color:var(--gold)}
+#timer.danger,.danger,.negative,.alert,.warning{color:var(--red)!important}
+#grade{background:#0e192d;gap:6px;padding:2px 8px;min-height:32px;color:var(--sub);font-size:12px;flex:none}
+#grade b{color:var(--text);font-weight:700}
+#grade strong{color:var(--gold);font:900 20px Consolas,monospace}
+#grade.good strong,.positive{color:var(--mint)}
+#score{font-size:16px}
+#shiftBar{height:3px;position:absolute;bottom:-2px;left:0;right:0;transform-origin:left;background:var(--season)}
+#timer.danger~#shiftBar{background:var(--red)}
+#timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#101b2e;width:100%;padding:5px 9px}
+.quarter{display:grid;grid-template-columns:1.6fr repeat(3,1fr);align-items:center;gap:2px;color:#a7bddb}
+.quarter strong{font-size:12px}
+.quarter.current strong{color:var(--season)}
+.month{font:bold 13px/22px Consolas,monospace;background:#243852}
+.month.done{background:#234c50;color:#79ebca}
+.month.now{color:var(--ink);background:var(--season)}
+#wire{--ac:#ff9f8c;display:flex;align-items:center;gap:9px;padding:4px 13px;background:#20324e;height:41px;font-size:14px;border-bottom:2px solid var(--ink)}
+#wire[data-role=tech]{--ac:#99daff}#wire[data-role=staff]{--ac:#ffdb6e}#wire[data-role=lead]{--ac:var(--mint)}
+#wire canvas{height:30px;width:30px;background:var(--ac)}
+#wire b{color:var(--ac);font-size:13px;white-space:nowrap}
+#wire span{color:#f5f3ff;font-weight:700}
+#wire i{margin-left:auto;width:6px;height:6px;background:var(--ac);box-shadow:-9px 0 var(--ac),-18px 0 var(--ac);animation:signal 2s steps(2) infinite}
+@keyframes signal{0%,100%{opacity:.65}50%{opacity:1}}
+.viewport{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:3/2;background:#393751}
+#office{width:100%;height:100%;touch-action:none;cursor:crosshair}
+#toast{position:absolute;left:50%;top:4%;transform:translateX(-50%);max-width:94%;width:max-content;pointer-events:none;background:#0d192df5;border:2px solid var(--mint);padding:8px 14px;font-weight:bold;font-size:15px;box-shadow:0 4px #0d11268c;animation:pop .15s steps(3)}
+@keyframes pop{from{top:8%}to{top:4%}}
+#toast.bad{border-color:var(--red)}
+#prompt{background:var(--bg);min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;font-size:14px;line-height:1.35;font-weight:700;text-align:center;border-top:3px solid var(--ink)}
+#prompt .marker{color:var(--mint)}
+#prompt.ready{background:#245854;color:#edffde;cursor:pointer;box-shadow:inset 0 -3px #49ac97}
+aside{height:100%;min-height:0;position:relative}
+.side{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pins{background:#0e1a2f;justify-content:space-between;gap:5px;padding:14px;font-size:13px;font-weight:800}
+.pins b{font-size:16px;color:var(--gold);margin-left:4px}
+.pins span:first-child b{color:var(--mint)}
+.pins .alert b{color:inherit}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{box-shadow:none;border:0;border-bottom:3px solid #0e1a2f;background:#172338;color:var(--sub);font-size:14px;height:42px}
+.tabs button[aria-pressed=true]{color:var(--mint);background:#233a54;border-bottom-color:var(--mint)}
+.tabs button.alert:after{content:" !"}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:15px 14px;background:#21354f;border-bottom:3px solid var(--ink);min-height:136px;align-content:center}
+.m-label{justify-content:space-between;gap:4px;font-size:13px;font-weight:800}
+.m-label b{font-size:17px;color:var(--tone)}
+.track{margin-top:5px;height:10px;background:var(--ink);padding:2px;position:relative}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),#17193191 calc(10% - 2px) 10%)}
+.fill{display:block;height:100%;background:var(--tone);transition:width .18s}
+.atRisk .m-label,.atRisk .m-label b{color:var(--red)}
+.compliance{color:var(--ice);font-size:13px;padding:5px;line-height:1.25}
+#watchList{font-size:12px;padding:6px 10px;text-align:center;background:#592f46;color:#ffcab4;font-weight:bold}
+#dispatch,#feed{padding:16px;min-width:0}
+#dispatch{display:flex;flex-direction:column;flex:1;min-height:175px;overflow:hidden}
+.dispatchHeading{gap:8px;margin-bottom:12px}
+#count{font-size:16px;background:#ff8d73;color:#1e1b2d;padding:1px 5px}
+.dispatchHeading small,.feedTop span{margin-left:auto}
+#list{display:grid;gap:7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#62698c var(--bg);padding:2px;overscroll-behavior:contain}
+.ticket{position:relative;display:grid;grid-template-columns:24px 34px 1fr auto;gap:7px;align-items:center;text-align:left;padding:12px 9px 15px;background:#273c58;font-size:14px;letter-spacing:-.04em}
+.ticket span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ticket em,.badge{font:900 17px/24px Consolas,monospace;width:24px;background:var(--gold);color:var(--ink);text-align:center;box-shadow:0 2px #bf764a}
+.ticket.urgent em{background:var(--red);box-shadow:0 2px #bd4f52}
+.ticket time{font-size:16px}
+.urgent time{color:#ff9787}
+.ticket.active{background:#2d5554;border-color:var(--mint)}
+.ticket.critical{border-color:var(--red);background:#522e48}
+.ticket.critical time{color:#fff1bf}
+#timer.danger,.ticket.critical em{animation:signal .75s steps(2) infinite}
+.ticket i{position:absolute;bottom:1px;height:3px;background:var(--gold)}
+.urgent i{background:var(--red)}
+.origin{color:#83e4c0;font-weight:800;font-size:12px;white-space:nowrap;text-align:center;background:#132639;padding:3px 0}
+[data-source=upstream] .origin{color:#ffb193;background:#472a3c}
+[data-source=infrastructure] .origin{color:#89d3ff;background:#20314e}
+.empty{color:var(--sub);font-size:14px;padding:18px 2px;text-align:center}
+#feed{background:#111c31;border-top:2px solid var(--ink)}
+.feedTop{margin-bottom:10px;font-size:12px;color:var(--sub)}
+#feed h2{color:var(--mint);font-size:14px}
+#log{font-size:13px;line-height:1.6;color:#dce3ff;display:grid;gap:7px}
+#log p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#log p:before{content:"› ";color:var(--mint)}
+#log p+p{color:#a6b2d6}
+footer{gap:16px;margin-top:18px;font-size:12px;color:var(--sub)}
+kbd{display:inline-block;font:bold 13px/20px Consolas,monospace;padding:0 6px;border:1px solid #57678d;box-shadow:0 2px #344868;color:#e4e7ff;background:#21334b;margin-right:7px}
+#touch{display:none}
+#start{justify-content:space-between;padding:16px;gap:12px;background:#192a44}
+.splash{background:#15456a;border:3px solid var(--ink);position:relative;overflow:hidden;min-height:100px;flex:1;max-height:223px;display:flex;justify-content:center}
+#cover{height:100%;width:100%;object-fit:cover;position:absolute}
+.intro h2{font-size:clamp(19px,1.7vw,25px);color:var(--gold);letter-spacing:-.065em;margin-bottom:6px}
+.intro p,.instructions p,.muted{font-size:14px;color:#d6def9;line-height:1.6}
+.intro b{color:var(--mint)}
+.missionSteps{font-size:13px;justify-content:space-between;padding:8px;background:#102039;color:#dbe9ff;font-weight:bold}
+.missionSteps i{color:var(--mint);font-style:normal}
+.label{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.levels button{height:44px;font-size:14px}
+.levels button[aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:inset 0 -4px #da8d54}
+.seed{gap:6px}
+.seed label{font-size:13px;font-weight:700;color:var(--sub)}
+.seed input{flex:1;min-width:0;background:#101e33;border:2px solid #435c77;text-align:center;height:39px;font:700 16px Consolas,monospace}
+.seed button{font-size:13px;height:39px}
+.startButtons{display:flex;gap:7px}
+#resume{min-width:41%;color:var(--gold);font-size:14px}
+.primary,button.primary:hover{width:100%;padding:13px 9px 15px;font-size:18px;letter-spacing:-.035em;background:var(--mint);color:var(--ink);box-shadow:inset 0 3px #b4f9d8,inset 0 -5px #37968a,0 3px var(--ink)}
+.minor{padding:10px 8px 12px;font-size:15px;width:100%}
+.disclaimer{text-align:center;line-height:1.5}
+dialog{color:var(--text);padding:0;width:min(494px,94vw);max-height:calc(96svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+dialog::backdrop{background:#050d20c5}
+.dialogHeader{justify-content:space-between;background:#293e5b;padding:14px 17px;border-bottom:3px solid var(--ink);gap:10px}
+.dialogHeader h2{font-size:21px;line-height:1.25}
+.close{width:38px;height:38px;flex-shrink:0}
+.dialogBody{display:grid;padding:17px;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.dialogBody>p{line-height:1.52}
+.dialogBody .row{gap:7px}
+.speech{display:flex;gap:12px;align-items:center}
+.speech canvas{width:64px;height:64px;background:#fec66f;outline:2px solid var(--ink);flex:none}
+.speech p{font-weight:700;color:#ffe0a0;font-size:15px}
+.gameTitle{display:block;font-size:13px;color:var(--gold);margin:0 0 4px;font-weight:800}
+dialog[data-type=choice] .gameTitle{color:var(--mint)}
+dialog[data-result=loss] .dialogHeader,dialog[data-result=low] .dialogHeader{background:#733b50}
+dialog[data-result=win] .dialogHeader{background:#255950}
+.hintBox,.finalQuote{background:#233b57;padding:10px 13px;color:#ffe69b!important;font-size:14px;border-left:3px solid var(--gold);white-space:pre-line}
+.finalQuote{border-color:var(--mint);color:#b5f7e8!important}
+.instructions{display:grid;gap:12px}
+.instructions b,.flagged{color:var(--gold)}
+.finePrint{line-height:1.45}
+dialog[data-type=choice] .dialogBody{gap:9px}
+.choice{text-align:left;padding:10px 12px 12px;display:grid;grid-template-columns:26px 1fr;gap:0 9px;align-items:center}
+.choice small{display:block;margin:4px 0 0;font-size:13px;font-weight:500;grid-column:2;color:#dfe8f9}
+.choice small:first-of-type{display:flex;gap:1px 9px;flex-wrap:wrap}
+.choice small span{white-space:nowrap}
+.choice .factor{color:var(--gold)}
+.choice small span:first-child{color:var(--mint);font-weight:800}
+.choice .reviewHint{color:#ade5df;margin-top:5px;line-height:1.35;font-weight:700}
+.choice .shortcut{color:#ffbe87}
+.choice .warning{color:var(--red);font-weight:bold}
+.choice strong{font-size:16px}
+.choice .badge{align-self:start}
+.choice:nth-of-type(2) .badge{background:var(--mint);box-shadow:0 2px #369b93}
+.choice:nth-of-type(3) .badge{background:#b2bcff;box-shadow:0 2px #7c84db}
+.readout,.impactRow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;font-size:13px;background:#101c2f;padding:7px 9px}
+.impactRow{grid-template-columns:repeat(4,1fr);font-size:12px;color:#cbf9ef;background:#203b50}
+.readout span,.impactRow span{white-space:nowrap;font-weight:800}
+.dialogBody .choiceHint{font-size:13px}
+.gradeStrip{display:flex;align-items:center;gap:14px}
+.gradeStamp{font-size:40px;background:var(--gold);color:#201c2e;text-align:center;line-height:59px;width:63px;flex:none;box-shadow:inset 0 -5px #c97e4b,0 3px #070c18}
+[data-grade=A] .gradeStamp,[data-grade=S] .gradeStamp{background:var(--mint);box-shadow:inset 0 -5px #37978d,0 3px #070c18}
+.summaryInfo{flex-direction:column;align-items:flex-start;gap:4px}
+.summaryInfo b{font-size:17px}
+.summaryInfo p,.recap,.handover{font-size:13px;color:#c7d6ee}
+.axisBars{display:grid;gap:5px;background:#0f1d32;padding:11px 12px}
+.axisRow{display:grid;grid-template-columns:80px 1fr 27px 27px;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.axisRow b{font-size:16px;text-align:right;color:var(--tone)}
+.axisRow small{text-align:right}
+.axisTrack{background:#2b415b;height:8px}
+.axisFill{background:var(--tone);height:100%;display:block}
+.yearFacts,.monthRows{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.fact,.monthRows>div{background:#253953;text-align:center;padding:6px 3px;font-size:13px;color:#cee0f6}
+.fact b,.monthRows b{color:var(--text);margin-left:6px}
+.monthRows b{color:var(--mint)}
+.disciplineLine{color:var(--sub);font-size:13px}
+.sectionLine{font-size:14px;color:var(--ice)}
+.historyChart{display:flex;gap:4px}
+.historyMonth{flex:1;text-align:center;font:bold 12px/1.2 Consolas,monospace;color:var(--sub)}
+.historyMonth b{color:var(--text)}
+.chartTrack{background:#101a30;margin:3px auto;position:relative;height:49px;max-width:24px}
+.chartTrack:after{content:"";position:absolute;top:20%;left:0;right:0;border-top:1px dashed #ffffff70}
+.chartFill{position:absolute;inset:auto 0 0;background:#749ad0}
+.chartFill[data-grade=A],.chartFill[data-grade=S]{background:var(--mint)}
+.agendaGrid,.agendaDetail{display:grid;gap:6px}
+.agendaRow{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:5px;align-items:center}
+.qTitle b{font-size:14px;color:var(--mint)}
+.qTitle small,.dateCell small{display:block}
+.dateCell{padding:5px 2px 7px;font-size:14px}
+.dateCell.present{color:var(--gold)}
+.dateCell[aria-pressed=true]{color:#0d2038;background:var(--gold)}
+.dateCell[aria-pressed=true] small{color:#343046}
+.agendaDetail{border-top:2px solid var(--line);padding-top:11px}
+.reportActions{display:flex;gap:6px;position:sticky;bottom:0;background:var(--bg);padding:5px 0}
+.reportActions .minor{flex:none;width:auto;min-width:61px;white-space:nowrap}
+.reportActions .primary{flex:1;min-width:0;font-size:16px}
+@media(min-width:901px) and (max-height:800px),(min-width:901px) and (max-width:1110px){
+ #game{width:min(96vw,calc(150svh - 92px));padding:7px 0}
+ header{margin-bottom:8px}#logo{width:43px;height:40px}
+ .clockbar{height:42px}#wire{height:36px}#timeline{padding:4px 7px}#prompt{min-height:36px;padding:5px}
+ #start{padding:11px;gap:8px}.splash{min-height:80px}.intro p{font-size:13px}
+ #dispatch,#feed{padding:11px}.pins{padding:10px}.metrics{padding:10px 12px;gap:10px;min-height:118px}
+ .ticket{padding:10px 8px 13px}.tabs button{height:37px}
+ .levels button{height:38px}.primary{padding:10px 8px 13px}
+ footer{margin-top:13px}#log p:nth-child(n+3){display:none}
+ .yearline{font-size:12px}
+}
+
+@media(max-width:900px),(pointer:coarse){
+ #game{width:min(94vw,660px);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px);padding:7px 0 10px}
+ header{margin-bottom:9px}
+ #logo{width:35px;height:33px;margin-right:6px}
+ h1{font-size:clamp(17px,5.45vw,24px)}
+ .yearline{font-size:11px;margin-top:3px;letter-spacing:-.06em}
+ .actions{gap:3px}.actions button{width:40px;height:40px;font-size:18px}
+ .playfield{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ .clockbar{height:39px;gap:7px;padding:0 7px}
+ #level,.watch,#wire i,#feed,footer,.label{display:none}
+ #agenda{gap:6px}#theme{font-size:12px;letter-spacing:-.06em;max-width:36vw}
+ #shift{font-size:15px}#timer{font-size:18px}#grade{font-size:11px;padding:0 5px;gap:4px;min-height:30px}
+ #grade strong{font-size:17px}#grade b{font-size:12px}
+ #timeline{gap:4px;padding:4px 6px}
+ .quarter{grid-template-columns:repeat(3,1fr)}.quarter strong{display:none}
+ .month{font-size:12px;line-height:20px}
+ #wire{height:34px;padding:3px 6px;gap:6px}
+ #wire span,#wire b{font-size:12px;line-height:1.2;letter-spacing:-.055em}#wire canvas{width:25px;height:25px}
+ #prompt{font-size:12px;min-height:32px;padding:6px 2px;letter-spacing:-.04em}
+ #toast{font-size:12px;padding:6px 9px;line-height:1.42}
+ .side{position:static;overflow:visible}
+ #start{display:grid;grid-template-columns:30% 1fr;gap:9px;padding:11px}
+ .splash{min-height:97px}.intro{align-self:center}
+ .intro h2{font-size:clamp(15px,4.5vw,21px);margin-bottom:4px;letter-spacing:-.07em}
+ .intro p{font-size:13px;line-height:1.45;letter-spacing:-.04em}
+ .settings,.seed,.startButtons,.missionSteps,.disclaimer{grid-column:1/-1}
+ .missionSteps{font-size:12px;padding:5px 10px}
+ .levels button,.seed button,.seed input{height:40px}
+ .primary{padding:10px 7px 13px;font-size:16px}
+ .disclaimer{font-size:11px;letter-spacing:-.04em}.disclaimer br{display:none}
+ .pins{font-size:12px;padding:6px 9px;line-height:1.25}
+ .pins b{font-size:14px;margin-left:3px}
+ .tabs button{height:34px;font-size:12px}
+ .metrics{grid-template-columns:repeat(3,1fr);min-height:68px;padding:6px 9px;gap:6px 13px;border-bottom-width:2px}
+ #ax{grid-template-columns:repeat(4,1fr);min-height:52px;gap:7px}
+ #ax .m-label{display:grid;gap:2px;font-size:11px;letter-spacing:-.05em}
+ #ax .track{margin-top:2px}
+ #ax .m-label b{font-size:14px}
+ .m-label{font-size:12px;line-height:1.1;letter-spacing:-.04em}
+ .m-label b{font-size:13px}
+ .track{height:6px;margin-top:3px;padding:1px}
+ .compliance{font-size:11px;letter-spacing:-.05em;padding:3px}
+ #watchList{font-size:11px;line-height:1.2;padding:4px}
+ #dispatch{padding:7px;min-height:0}
+ .dispatchHeading{margin-bottom:4px}
+ #dispatch h2{font-size:13px}#count{font-size:13px}
+ #list{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:5px;scrollbar-width:thin}
+ .ticket{flex:none;width:calc((100% - 10px)/3);grid-template-columns:19px 1fr auto;grid-template-rows:18px auto;gap:4px 3px;font-size:12px;padding:5px 5px 9px;min-height:62px;scroll-snap-align:start}
+ .ticket em{font-size:13px;width:19px;line-height:18px}
+ .ticket .origin{font-size:11px;padding:1px 0;min-width:20px;letter-spacing:-.06em}
+ .ticket time{font-size:14px}
+ .ticket span{grid-column:1/-1;grid-row:2;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.22;letter-spacing:-.06em}
+ .ticket:only-child{grid-template-columns:24px 34px 1fr auto;grid-template-rows:auto;gap:6px;width:100%;font-size:14px}
+ .ticket:only-child span{grid-column:3;grid-row:1}
+ .ticket:first-child:nth-last-child(2),.ticket:first-child:nth-last-child(2)~.ticket{width:calc((100% - 5px)/2);font-size:13px}
+ .empty{padding:3px 0;font-size:13px;align-content:center;height:62px}
+ #game:not(.start) #touch{display:flex;align-items:center;justify-content:space-around;gap:24px;padding-top:4px;user-select:none;touch-action:none}
+ .pad{display:grid;grid-template:repeat(3,44px)/repeat(3,50px);background:#131f35}
+ .pad button{font-size:19px;touch-action:none;padding:0}
+ [data-dir=up]{grid-area:1/2}[data-dir=down]{grid-area:3/2}[data-dir=left]{grid-area:2/1}[data-dir=right]{grid-area:2/3}
+ #action{border-radius:50%;height:88px;width:88px;font-size:20px;background:#ffd470;color:#152341;box-shadow:inset 0 -7px #d47754,0 0 0 5px #2a3b56;touch-action:none}
+ #action.ready{background:var(--mint);box-shadow:inset 0 -7px #319584,0 0 0 5px #416560}
+ .dialogHeader{padding:9px 12px}
+ .gameTitle{font-size:11px}.dialogHeader h2{font-size:18px}
+ .dialogBody{padding:12px;gap:9px}
+ .dialogBody .choiceHint{font-size:11px;line-height:1.25}
+ .speech canvas{width:51px;height:51px}
+ .speech p{font-size:14px;line-height:1.42}
+ .readout,.impactRow{font-size:11px;gap:3px 2px;padding:5px 3px;letter-spacing:-.05em}
+ .choice{padding:8px 9px 10px;gap:0 6px;grid-template-columns:22px 1fr}
+ .badge{width:21px;font-size:14px;line-height:20px}
+ .choice strong{font-size:14px}
+ .choice small{font-size:12px;letter-spacing:-.035em;line-height:1.32}
+ .choice small:first-of-type{gap:2px 8px}
+ .choice .reviewHint{font-size:12px}
+ .instructions p,.muted{font-size:13px}
+ .minor{font-size:13px}
+ .hintBox,.finalQuote{font-size:13px;padding:8px 10px}
+ .gradeStamp{font-size:33px;width:52px;line-height:52px}
+ .summaryInfo b{font-size:15px}.summaryInfo p,.recap{font-size:12px}
+ .axisRow{grid-template-columns:68px 1fr 23px 22px;gap:5px;font-size:12px}
+ .axisRow b{font-size:14px}.axisBars{gap:4px;padding:8px}
+ .yearFacts,.monthRows{gap:3px}.fact,.monthRows>div{font-size:11px;padding:6px 1px;letter-spacing:-.06em}
+ .fact b,.monthRows b{margin-left:4px;font-size:12px}
+ .historyChart{gap:2px}.chartTrack{height:36px}
+ .reportActions .minor{min-width:47px;padding:9px 6px 11px}
+ .reportActions .primary{font-size:14px}
+ .agendaRow{gap:3px;grid-template-columns:1.6fr repeat(3,1fr)}
+ .qTitle small{font-size:11px}
+ .sectionLine{font-size:13px}
+}
+@media(max-width:520px) and (orientation:portrait){
+ #game:not(.start) .viewport{aspect-ratio:auto;height:clamp(120px,calc(100svh - 584px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),69vw)}
+ .start .viewport{aspect-ratio:1.64}
+}
+@media(max-width:520px) and (max-height:755px) and (orientation:portrait){
+ #game{padding:4px 0}header{margin-bottom:6px}.playfield{gap:7px}
+ #game:not(.start) #timeline,#game:not(.start) #prompt{display:none}
+ #game:not(.start) .viewport{height:clamp(112px,calc(100svh - 494px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),66vw)}
+ .start .viewport{aspect-ratio:auto;height:clamp(118px,calc(100svh - 532px),60vw)}
+ #start{gap:6px;padding:8px}.splash{min-height:82px}
+ .intro p{font-size:12px}
+ .pad{grid-template:repeat(3,42px)/repeat(3,47px)}
+ .missionSteps{display:none}
+ .dialogBody,dialog[data-type=choice] .dialogBody{padding:10px;gap:7px}
+ .choice small{margin-top:3px}
+}
+@media(max-width:360px){
+ #logo{width:27px;height:25px;margin-right:4px}
+ .actions button{width:35px;height:36px}
+ .yearline{font-size:10px}
+ #wire span,#wire b{font-size:11px}
+ #grade{gap:3px;padding:0 3px}#grade .arrow{display:none}
+ #theme{max-width:30vw;font-size:11px}
+ #start{grid-template-columns:26% 1fr}
+ .pins{font-size:11px;padding:5px}.pins b{font-size:13px}
+ .metrics{padding:5px 6px;gap:5px 8px}.m-label{font-size:11px}
+ .ticket{padding:4px 3px 9px;gap:3px 2px}.ticket time{font-size:12px}
+ .ticket .origin{font-size:10px}
+ .readout,.impactRow{font-size:10px}.choice small{font-size:11px}
+ .reportActions .primary{font-size:13px}
+}
+@media(max-width:520px) and (max-height:625px) and (orientation:portrait){
+ .start #timeline,.start #prompt,.dispatchHeading{display:none}
+ .start .viewport{height:clamp(110px,calc(100svh - 445px),56vw)}
+ #game:not(.start) .viewport{height:clamp(109px,calc(100svh - 444px),60vw)}
+ .pad{grid-template:repeat(3,38px)/repeat(3,43px)}
+ #dispatch{padding:5px}.tabs button{height:30px}
+ .clockbar{height:34px}#wire{height:30px}
+}
+@media(orientation:landscape) and (max-height:565px){
+ #game{width:96vw;padding:4px 0}
+ header{margin-bottom:5px}#logo{width:30px;height:28px}h1{font-size:19px}.yearline{display:none}
+ .actions button{width:36px;height:34px}
+ .playfield{display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:start;gap:7px}
+ #game:not(.start) .room{grid-row:1/3}
+ #timeline,.splash,.missionSteps,.label,.dispatchHeading{display:none!important}
+ .clockbar,#prompt{height:32px;min-height:32px;font-size:12px}
+ #game .viewport{aspect-ratio:auto;height:clamp(140px,calc(100svh - 158px),50vw)}
+ #game:not(.start) #touch{padding-top:0;gap:4px}
+ .pad{grid-template:repeat(3,36px)/repeat(3,42px)}
+ #action{width:72px;height:72px;font-size:17px}
+ #start{height:100%;align-content:center;gap:7px;padding:9px;grid-template-columns:1fr}
+ .intro h2{font-size:16px}.intro p{font-size:12px}
+ .levels button,.seed input,.seed button{height:35px}
+ .tabs button{height:29px}
+ .metrics{min-height:52px;gap:4px 7px;padding:5px}
+ #ax{min-height:47px}
+ .m-label{font-size:11px}.pins{padding:5px 6px;font-size:11px}
+ #dispatch{padding:4px}
+ #wire span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+#timer{flex:none;white-space:nowrap}
+#agenda .arrow{flex:none}
+#theme{min-width:0}
+@media(max-width:520px) and (orientation:portrait){
+ #game:not(.start){display:grid;height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(76vw + 612px);grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+ #game:not(.start) .playfield{display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
+ #game:not(.start) .room{height:100%;display:flex;flex-direction:column}
+ #game:not(.start) .room>*{flex-shrink:0}
+ #game:not(.start) .viewport{height:auto;min-height:0;flex:1}
+ #game:not(.start) aside{height:auto}
+ .metrics,#ax{min-height:66px}
+ #ax{align-items:center}
+ #ax .compliance{min-height:40px}
+ #ax .m-label b{font-size:16px}
+ #watchList{padding:2px 4px}
+ .ticket{min-height:65px}
+ #start .disclaimer br{display:inline}
+ .disclaimer{font-size:11px}
+}
+@media(max-width:360px){
+ .clockbar{gap:4px;padding:0 5px}
+ #grade{min-height:27px}
+ #timer{font-size:16px}
+ #theme{max-width:28vw}
+ .pins span{letter-spacing:-.06em}
+ #ax,.metrics{min-height:57px}
+ .ticket{min-height:60px}
+}
+@media(orientation:portrait) and (min-width:361px) and (max-height:650px){
+ .dispatchHeading{display:none}
+ #ax,.metrics{min-height:56px}
+}
+@media(max-height:585px) and (orientation:portrait){
+ .disclaimer{font-size:10px}
+ .yearline{margin-top:1px}
+ .clockbar{height:31px}
+ .m-label{font-size:11px}
+ #ax .m-label b{font-size:13px}
+}
+
+
+.lenses,.goal{display:flex;align-items:center;gap:6px}
+.lens{font-size:13px;min-height:35px;padding:5px 13px}
+.lens[aria-pressed=true]{background:#87e9d3;color:#091423}
+.lenses>span{font-size:12px;color:var(--sub);margin-left:auto}
+.inspection{padding:8px 10px;color:#ffdbac;background:#4a3042;font-size:13px;border-left:3px solid #ff976e}
+.goals{padding:8px 12px;background:#101f37;line-height:1.5}
+.goals summary{color:var(--mint);font-size:14px;font-weight:700;cursor:pointer;padding:3px}
+.goal{font-size:13px;padding:4px 2px}
+.goal b{width:17px}
+.goal small{margin-left:auto}
+.ticket.citizen .origin{color:#ecd7ff;background:#4c386c}
+@media(max-width:520px){
+ .lens{padding:4px 10px;min-height:36px}
+ .inspection{font-size:12px}
+ .lenses>span{font-size:11px}
+ .readout span{font-size:12px}
+}
+@media(max-width:360px){
+ .readout span{font-size:11px}
+ .lens{font-size:12px;padding:4px 8px}
+}
+
+
+</style>
+</head>
+<body>
+<main id="game">
+  <header>
+    <div class="brand"><canvas width="26" height="24" id="logo" aria-hidden="true"></canvas><div><h1>우리회사 공공AX 도전!</h1><p class="yearline">가상 기관의 12개월 <span>· 목표 고과 A 이상</span></p></div></div>
+    <div class="actions">
+      <button id="help" aria-label="조작법">?</button>
+      <button id="pause" aria-label="일시정지" title="일시정지 (Esc)" disabled><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="playfield">
+    <section class="room" aria-label="사무실">
+      <div class="clockbar">
+        <button id="agenda" title="연간 달력 · 인수인계 (C)" aria-label="연간 달력과 인수인계 보기"><strong id="shift"></strong><span id="theme"></span><span class="arrow">▾</span></button>
+        <span id="level"></span><span class="spacer"></span>
+        <span class="watch"></span><b id="timer">00:40</b>
+        <button id="grade" title="연말 고과 전망 (R)" aria-label="고과 전망 보기"><span>전망</span><strong></strong><b></b><span class="arrow">▾</span></button>
+        <i id="shiftBar" aria-hidden="true"></i>
+      </div>
+      <button id="timeline" aria-label="월별 고과 달력 펼치기"></button>
+      <div id="wire" data-role="boss"><canvas width="32" height="32" aria-hidden="true"></canvas><b></b><span></span><i aria-hidden="true"></i></div>
+      <div class="viewport" id="viewport">
+        <canvas id="office" width="576" height="384" tabindex="0" aria-label="사무실 지도. 방향키나 WASD로 이동하고 사고 한 칸 옆에서 스페이스로 대응합니다."></canvas>
+        <div id="toast" role="status" hidden></div>
+      </div>
+      <div id="prompt"></div>
+    </section>
+    <aside>
+      <section id="status">
+        <div class="tabs" aria-label="상태 보기">
+          <button data-tab="ax" aria-pressed="true">AX 현황</button>
+          <button data-tab="team" aria-pressed="false">팀 상태</button>
+          <button data-tab="review" aria-pressed="false">고과 전망</button>
+        </div>
+        <div class="metrics" id="ax" aria-label="AX 현황"></div>
+        <div class="metrics" id="team" aria-label="팀 상태" hidden></div>
+        <div class="metrics" id="review" aria-label="고과 전망" hidden></div>
+      </section>
+      <section id="dispatch">
+        <div class="dispatchHeading"><h2>긴급 호출</h2><span id="count"></span><small id="listHelp">눌러서 이동</small></div>
+        <div id="list"></div>
+      </section>
+      <section id="feed"><div class="feedTop"><h2>인수인계 기록</h2><span>연간 처리 <b id="score">0</b>건</span></div><div id="log"></div></section>
+    </aside>
+    <div id="touch">
+      <div class="pad">
+        <button data-dir="up" aria-label="위">▲</button><button data-dir="left" aria-label="왼쪽">◀</button>
+        <button data-dir="right" aria-label="오른쪽">▶</button><button data-dir="down" aria-label="아래">▼</button>
+      </div>
+      <button id="action">대응</button>
+    </div>
+  </div>
+  <footer><span><kbd>WASD</kbd> 이동</span><span><kbd>Space</kbd> 대응</span><span><kbd>Esc</kbd> 일시정지</span><span><kbd>C</kbd> 달력</span><span><kbd>R</kbd> 고과</span><span class="spacer"></span><span>가상 시뮬레이션 · 실제 인사 기준과 무관</span><span id="seedTag"></span></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<noscript>게임을 실행하려면 자바스크립트를 켜 주세요.</noscript>
+<script type="module">const {createGame,move,tick,resolve,advanceDay}=(()=>{
+// 우리회사 공공AX 도전! — fictional agency, fictional evaluation and disciplinary process.
+// Browser ES module, no storage, remote services or external data.
+const SHIFT = 40000;
+const RULES = {
+  normal: { times: [0,0,12,24], window: 27, stress: 5, trust: 90, budget: 100, rest: 10, grant: 12 },
+  hard: { times: [0,0,9,18,27], window: 24, stress: 10, trust: 80, budget: 82, rest: 6, grant: 8 },
+  nightmare: { times: [0,0,6,13,20,27], window: 21, stress: 16, trust: 72, budget: 76, rest: 5, grant: 8 }
+};
+const STAGES = ['수요·망·권한', '개념검증·데이터·품질', '시범 운영·점검·교육', '성과·감사·인사고과'];
+const MONTHS = [
+  ['현장 수요 조사',38,74,'무엇을 줄일지 먼저 재 보세요. 예상 시간은 아직 실적이 아닙니다.'],
+  ['업무망의 벽',48,46,'승인된 환경에서 가능한 기능부터 시험하세요.'],
+  ['권한과 책임',55,52,'계정 수와 현장 사용은 다릅니다. 누가 무엇을 볼지 확인하세요.'],
+  ['개념검증 첫날',54,54,'가짜 근거를 찾아내는 시간도 비용입니다.'],
+  ['데이터 다이어트',58,42,'시험에 필요한 정보만 남기고 출처와 버전을 확인하세요.'],
+  ['검증 성적표',66,50,'실패도 시험 결과입니다. 검수 전후의 시간을 비교하세요.'],
+  ['시범 창구 개장',57,34,'챗봇이 멈출 때 사람이 이어받을 자리를 남겨 두세요.'],
+  ['국가 보안점검단',69,43,'가상 점검단은 지적만 합니다. 증빙과 시정 기록을 점검하세요.'],
+  ['교육과 본업',49,50,'동료와 함께 검토한 분야는 더 빠르고 저렴하게 나눌 수 있어요.'],
+  ['진짜 절감액',61,35,'사용료와 재작업, 야근까지 뺀 효과를 확인하세요.'],
+  ['감사와 소명',70,41,'사람의 최종 판단과 변경 근거를 남기세요.'],
+  ['연말 인사고과',68,34,'실제 도입과 팀의 기여를 함께 평가합니다. 목표는 A 이상!']
+];
+const LABELS = ['없음','시정 요구','내부 인사위 회부','내부 인사위 징계 결정'];
+// Six slots per month. Source, team, urgency, response type, title, dilemma,
+// then three action/result pairs. The first three cases anchor each month's story.
+const CASES = [
+  // 01 · demand
+  ['u','문서',2,'inflate','절감 시간부터 쓰세요','“도입은 내일, 성과 보고는 오늘!” 팀에선 아직 뭘 줄일지도 모른다.',
+   '예상을 실적으로','보고서가 시간을 벌었다. 팀은 그 시간을 갚아야 한다.','기준 시간 측정','복사보다 대조에 시간이 더 든다는 걸 찾았다.','업무 일지 수합','추측 대신 일주일치 작업 시간이 모였다.'],
+  ['t','일정',2,'rush','프롬프트만 백 번째','“이번엔 챗봇 말투를 바꿨어요!” 실험 노트는 백 줄, 오늘 회신은 영 건이다.',
+   '시연부터 추가','말투는 다정해졌다. 회신 독촉도 한 건 늘었다.','실험 시간 합의','본업을 먼저 끝내고 실험 결과를 함께 보게 됐다.','회신·실험 짝 배정','둘이 번갈아 실험하니 창구에 한 사람은 남았다.'],
+  ['i','운영',1,'contain','도입팀의 정원은 나','“전담 인력은 다음에요.” 새 프로젝트 조직도에 내 이름표만 네 장이다.',
+   '대상 한 건 제한','신청서 한 종류만 남겨 과부하를 막았다.','역할별 공수 기록','한 사람이 동시에 네 곳에 있을 수 없음을 표로 입증했다.','공동 지원 요청','옆 팀에서 검수 시간을 나눠 주기로 했다.'],
+  ['t','자료',1,'pilot','복사 붙여넣기 마라톤','“메일에서 제목만 옮겨도 오전이 가요.” 대답하는 AI보다 정리가 더 급하다.',
+   '모의 제목 분류','가짜 메일 열 건으로 목록 정리 시간을 쟀다.','오분류 원인 확인','비슷한 제목을 구분할 기준이 생겼다.','현장 표본 협업','창구별로 자주 헷갈리는 제목을 모았다.'],
+  ['u','일정',1,'rush','일단 로봇부터','“로봇이 나오는 장면 없나요?” 정작 요청받은 건 회의록 정리다.',
+   '시연 영상까지','회의록에 영상 제작 일정이 추가됐다.','요청 범위 확정','장식 대신 결정 사항을 찾는 기능이 남았다.','현장 인터뷰','회의 참석자들은 후속 할 일 목록을 골랐다.'],
+  ['i','자료',2,'contain','표준 양식이 여덟 벌','“모두 표준입니다.” 같은 항목이 여덟 이름으로 불린다.',
+   '한 양식만 시험','혼용은 막았다. 일곱 양식이 줄을 서 있다.','항목 사전 검토','다른 이름 아래 숨어 있던 같은 뜻을 찾았다.','양식 담당 연결','각 팀이 필수 항목만 남겼다.'],
+
+  // 02 · network
+  ['i','운영',3,'risk','업무망의 유리벽','“시연 때 되던 버튼인데요?” 업무 환경에서 허용되지 않은 연결이 멈췄다.',
+   '승인 전 사용 재촉','사용 일정만 당겼다. 보안 검토가 비어 있다.','허용 환경 확인','승인된 내부 환경에서 가능한 기능만 남겼다.','분리 시험실 요청','지원팀이 모의 자료용 시험 자리를 마련했다.'],
+  ['u','문서',2,'rush','도입 공문이 먼저','“다음 주 전면 개시로 써요.” 검토 회신 예정일은 그다음 주다.',
+   '개시일 선공표','달력이 먼저 달렸다. 팀은 설명문을 다시 쓴다.','승인 조건 명시','시험 시작과 업무 적용을 다른 일정으로 나눴다.','일정 공동 조정','검토팀이 가능한 날짜를 표시했다.'],
+  ['t','자료',2,'contain','예제 파일의 출처','“이거 연습용 맞죠?” 파일 이름만 예제고 내용의 출처는 불명이다.',
+   '사용 일시 중지','자료를 보류했다. 실습은 칠판으로 이어 간다.','출처와 등급 확인','사용 가능한 예제만 시험 목록에 남았다.','합성 예제 요청','가짜 사례로도 같은 동작을 확인했다.'],
+  ['i','운영',1,'pilot','내부 도구의 첫 출근','“답은 느려도 안에서 돼요.” 승인 도구의 대기 줄이 복도만큼 길다.',
+   '소량 처리 측정','짧은 예시로 대기 시간을 재서 한계를 알렸다.','처리량 검토','동시에 몰리는 시간대를 찾아냈다.','예약 시간 분담','사용 시간이 겹치지 않게 자리를 나눴다.'],
+  ['t','문서',2,'risk','회의록 녹음 버튼','“요약도 된다길래요.” 녹음 범위와 안내가 아직 정해지지 않았다.',
+   '일괄 기록 추진','편의만 앞세운 계획에 이의가 쌓였다.','동의·보관 범위 점검','필요한 결정 사항만 정리하기로 합의했다.','기록 담당 협의','녹음 없는 대체 기록을 마련했다.'],
+  ['u','일정',1,'inflate','접속 불가도 이용자','“계정 수가 사용자 수 아닌가요?” 계정은 백 개, 체험 자리는 둘이다.',
+   '계정 전부 집계','표가 먼저 만석이다. 실제 자리는 비었다.','실사용 기준 확정','발급과 실제 사용을 따로 표기했다.','참여 현황 대조','체험을 마친 인원만 다시 집계했다.'],
+
+  // 03 · permissions
+  ['t','자료',3,'risk','검색창이 너무 친절해','“제가 볼 수 없는 문서 제목까지 알려 줘요.” 편한 검색이 선을 넘었다.',
+   '노출 점검 생략','검색 범위가 남아 점검 대상이 됐다.','권한별 결과 검수','열람 범위를 벗어난 항목을 시험에서 걸렀다.','권한 담당 점검','담당자별로 볼 수 있는 범위를 함께 맞췄다.'],
+  ['i','운영',2,'contain','퇴직한 계정의 출석','“지난 담당도 이용 중으로 떠요.” 이용권 하나가 빈 책상에 묶였다.',
+   '해당 좌석 보류','좌석을 잠시 비우고 확인을 기다린다.','권한 회수 대조','인사 변경과 계정 목록의 시차를 찾았다.','관리자 정비 요청','계정 정리가 끝나 새 담당이 자리를 받았다.'],
+  ['u','일정',2,'rush','한 계정으로 전 직원','“오늘 전원 교육이죠?” 승인된 실습 자리가 모자란다.',
+   '교육 일정 강행','앞줄만 실습하고 뒷줄은 보충 수업에 남았다.','분반 기준 확정','실습이 필요한 사람부터 차례를 정했다.','강사 교대 요청','시연반과 실습반이 서로 자리를 바꿨다.'],
+  ['i','문서',2,'risk','반출 검토의 빈칸','“파일은 안 보내도 된다더니요?” 외부 처리 범위가 계약 초안에 없다.',
+   '범위 확인 생략','처리 경계가 빈칸인 채로 점검표에 올랐다.','반출 조건 기록','내부 처리 대상과 사용 보류 대상을 구별했다.','계약·보안 합동 검토','서로 다른 가정을 문장 하나로 맞췄다.'],
+  ['t','문서',1,'pilot','안내문 쉬운 말 버전','“어려운 단어만 바꿔 볼까요?” 공개된 예제 한 장이 기다린다.',
+   '예문 한 장 대조','같은 뜻인지 확인한 두 문장을 얻었다.','의미 변화 검수','쉬워지다 사라진 예외 조건을 복원했다.','읽기 모임 검토','읽는 사람이 실제로 막히는 표현을 찾았다.'],
+  ['u','자료',1,'inflate','교육 사진의 실적','“단체 사진이면 수료 증빙이죠?” 실습은 아직 시작 전이다.',
+   '참석을 수료로','사진 속 인원만큼 재교육 일정이 생겼다.','수료 조건 검토','직접 끝낸 실습만 남겼다.','결과표 공동 정리','어려웠던 단계까지 기록했다.'],
+  // 04 · proof of concept
+  ['t','문서',3,'risk','챗봇의 상상 조례','“근거까지 달았어요!” 인용한 조례가 존재하지 않아 팀장이 밤새 찾았다.',
+   '답변 그대로 채택','상상 속 근거를 걷어 내느라 두 번째 야근이다.','원문 대조','원문 없는 답변에는 확인 필요 표시가 붙었다.','교차 검수 짝 배정','동료가 출처와 적용 범위를 따로 확인했다.'],
+  ['u','일정',2,'inflate','시연은 이미 상용화','“화면이 움직이잖아요.” 모형 한 장이 완료 사업으로 승진할 참이다.',
+   '완료로 표시','모형에 장애 대응 당직표가 붙었다.','통과 기준 합의','시험과 운영 사이에 검수 단계가 생겼다.','현장 시험 모집','실제로 사용할 사람에게 모형을 맡겼다.'],
+  ['i','운영',1,'pilot','작은 모델 큰 꿈','“긴 문서는 숨이 차요.” 내부 시험 장비가 짧은 분류는 곧잘 해낸다.',
+   '분류만 실증','작은 범위에서 정확도와 시간을 기록했다.','업무 적합성 검토','장문 작성 대신 분류 작업을 맡겼다.','성능 측정 지원','지원팀과 처리 한계를 공유했다.'],
+  ['u','자료',2,'rush','AI니까 일일 보고','“자동이면 매일 세 번도 되죠?” 검수할 사람은 그대로 한 명이다.',
+   '세 번 모두 수락','자동 초안 세 번에 수동 검수 세 번이 따라왔다.','순절감 시간 계산','검수 시간을 빼니 주간 보고가 맞았다.','보고 항목 조율','받는 부서가 필요한 항목 두 개만 남겼다.'],
+  ['t','운영',1,'contain','말투 실험의 밤','“공손함 98점 나왔어요.” 정작 문의 답변은 줄을 섰다.',
+   '실험 잠시 정지','말투 대회는 휴회하고 본업으로 돌아왔다.','종료 조건 설정','정답과 처리 시간을 먼저 확인하기로 했다.','검수 역할 교대','실험과 답변 책임이 한쪽으로 쏠리지 않았다.'],
+  ['i','자료',2,'risk','시험 결과도 자료다','“결과 파일은 어디에 두죠?” 시험 기록의 관리 담당이 비었다.',
+   '관리 검토 미루기','출처 모를 시험 결과가 정리 목록에 쌓였다.','보관 항목 최소화','재현에 필요한 항목만 남겼다.','기록 담당 지정','누가 무엇을 관리할지 정해졌다.'],
+
+  // 05 · data
+  ['i','자료',3,'risk','마스킹의 빈틈','“이름은 지웠어요.” 다른 항목을 합치면 사례의 주인을 짐작할 수 있다.',
+   '이름만 보고 통과','식별 위험을 놓쳐 표본 전부를 재검토한다.','최소 항목 재설계','불필요한 조합을 빼고 시험 목적을 지켰다.','가상 자료 교체','담당자가 합성 사례로 같은 조건을 만들었다.'],
+  ['t','문서',2,'contain','검색 증강의 시간 여행','“RAG가 옛 서식을 찾아냈어요.” 최신 문서는 검색 순위 9등이다.',
+   '구판 답변 보류','틀린 안내를 막았다. 정리는 다음 순서다.','문서 버전 확인','적용 기간이 맞는 근거만 인용된다.','자료 주인과 정비','구판과 현행본에 서로 다른 표지를 붙였다.'],
+  ['u','자료',2,'inflate','학습량 자랑 대회','“문서가 몇 만 장이죠?” 같은 안내문이 열두 번 복사돼 있다.',
+   '사본까지 합산','숫자는 열두 배, 새 지식은 영이다.','중복 제외 집계','실제 적용 가능한 자료 수를 확인했다.','품질 표본 점검','중복과 오류를 따로 집계했다.'],
+  ['t','자료',1,'pilot','빈칸을 발명하는 AI','“모르는 값도 채워요.” 비어 있는 모의 설문에 사연이 생겼다.',
+   '빈칸 보존 시험','빈칸을 그대로 두는지 예제로 확인했다.','누락 처리 검토','알 수 없음과 숫자 영을 구분했다.','표본 이중 대조','다른 눈이 추측한 값을 찾아냈다.'],
+  ['i','문서',2,'risk','출처 없는 그림 한 장','“멋지죠?” 자료집 삽화의 사용 조건은 아무도 모른다.',
+   '권리 확인 생략','삽화 한 장 때문에 책 전체가 재편집 대기다.','사용 범위 확인','확인된 자료로 바꿔 출처를 적었다.','자체 도식 요청','현장 팀이 직접 만든 설명도를 붙였다.'],
+  ['u','운영',1,'rush','자료 청소는 퇴근 후','“낮에는 본업 하시고요.” 정제 작업이 저녁 달력으로 날아왔다.',
+   '야간 정리 수락','데이터는 반듯해지고 어깨는 굽었다.','정제 시간 산정','정제도 업무라는 사실이 계획표에 들어갔다.','정리 구간 분담','정리 담당을 정하고 중복 작업을 줄였다.'],
+
+  // 06 · validation
+  ['u','자료',3,'inflate','정답률 백 점의 비밀','“틀린 건 예외죠?” 예외를 뺐더니 시험 문제가 하나 남았다.',
+   '성공 사례만 보고','백 점짜리 보고서가 현장 첫 질문에 무너졌다.','실패 포함 재평가','틀리는 질문을 알아내 사람에게 연결했다.','독립 검수 의뢰','처음 보는 질문으로 다시 점수를 냈다.'],
+  ['i','운영',2,'contain','검수 날 멈춘 화면','“지금만 고장인가요?” 계약 검수 시연에서 대기 원만 돈다.',
+   '판정 잠시 보류','완료 도장을 멈추고 장애 시간을 남겼다.','복구 조건 확인','다시 시험해야 할 항목이 명확해졌다.','장애 재시험 요청','지원팀이 같은 조건에서 결과를 대조했다.'],
+  ['t','문서',2,'risk','요약에서 빠진 단 한 글자','“가능하대요.” 원문에는 ‘불가능’이라고 적혀 있다.',
+   '요약만 결재','한 글자 차이로 정정 안내가 두 장이다.','부정 표현 검수','원문의 금지와 예외가 답변으로 돌아왔다.','중요 문구 이중 확인','동료가 빠진 조건까지 찾아냈다.'],
+  ['t','일정',1,'pilot','회의 요약의 주인 찾기','“담당이 전부 팀장이래요.” 회의 요약이 혼자 조직 개편을 했다.',
+   '결정란만 대조','담당과 기한이 맞는지 참석자가 확인했다.','발언과 결정 구분','아이디어가 업무 지시로 변하는 사고를 막았다.','참석자 회람','각자 맡은 일이 맞는지 서명했다.'],
+  ['u','일정',2,'rush','오류 수정도 자동으로','“고치는 AI를 하나 더 붙이죠.” 두 번째 답도 누군가 읽어야 한다.',
+   '이중 자동화 강행','서로 다른 답 두 개가 나란히 검수를 기다린다.','재작업 원인 분석','자주 틀리는 업무를 적용 범위에서 뺐다.','예외 담당 배치','판단이 어려운 건 담당자가 받아 처리했다.'],
+  ['i','자료',1,'contain','검증용 문제의 재방송','“어디서 본 문항인데요?” 연습 문제와 시험지가 똑같다.',
+   '점수 공개 보류','재시험 사유를 적고 점수 발표를 늦췄다.','새 표본 검증','처음 보는 문항에서 실제 한계가 드러났다.','현장 문항 모집','실무자가 새 시험 사례를 보탰다.'],
+  // 07 · pilot
+  ['t','일정',2,'rush','휴가자의 디지털 분신','“휴가 중에도 AI가 대신하죠?” 어려운 상담만 휴대폰으로 돌아온다.',
+   '상시 대기 수락','분신은 정시 퇴근하고 본체만 남았다.','대행 범위 확정','휴가자 대신 당번에게 예외 문의를 넘겼다.','교대조 지원 요청','긴급 연락을 번갈아 맡아 휴가를 지켰다.'],
+  ['i','운영',2,'contain','시범 창구의 무한 대기','“잠시만요가 세 번째예요.” 챗봇 연결이 느려 대기표가 길어진다.',
+   '사람 창구 전환','기다림을 멈췄다. 장애 원인은 더 살펴야 한다.','전환 시점 검토','대기 한도를 넘으면 상담으로 연결된다.','예비 상담 지원','한시적으로 추가 창구가 열렸다.'],
+  ['u','문서',2,'inflate','상담 종료는 해결인가','“닫힌 대화 수면 되죠?” 답을 못 듣고 나간 사람도 성공에 들어갔다.',
+   '종료 전부 성공','그래프는 웃는데 재문의가 늘었다.','해결 기준 재정의','미해결과 재접수를 따로 확인했다.','재문의 조사','상담 담당자가 반복되는 실패를 모았다.'],
+  ['t','자료',3,'risk','다른 사람의 답변','“이건 제 질문이 아닌데요.” 시험 창에 다른 모의 사례의 흔적이 보인다.',
+   '분리 점검 연기','섞인 기록이 지적 사항으로 남았다.','처리 중단·경계 확인','영향 범위를 확인한 뒤 별도 시험으로 돌렸다.','점검 지원 요청','지원팀이 분리 여부를 재검증했다.'],
+  ['u','운영',1,'pilot','빠른 길은 안내부터','“전화가 줄었나요?” 가장 잦은 건 주차장 위치 질문이다.',
+   '공개 안내만 시험','공개 안내 한 건의 응답 시간을 확인했다.','최신 위치 확인','임시 출입구가 닫힌 날까지 반영했다.','안내 담당 대조','현장 표지판과 답변이 일치한다.'],
+  ['i','문서',2,'contain','읽어 주지 못하는 답','“화면을 읽으면 표가 엉켜요.” 안내가 예쁘지만 들리지 않는다.',
+   '텍스트 대체 제공','내용을 바로 읽을 수 있게 했다. 표 수정은 남았다.','접근성 함께 검수','읽는 순서를 바꾸니 뜻이 통했다.','대체 채널 지원','같은 내용을 다른 방식으로도 받을 수 있다.'],
+
+  // 08 · fictional inspection
+  ['u','문서',3,'risk','국가 보안점검단 등장','“시범 운영 승인 기록을 볼까요?” 점검단보다 먼저 팀장의 식은땀이 도착했다.',
+   '근거 없이 완료 표시','빈 증빙 칸이 지적됐다. 내부 검토 안건이 늘었다.','승인 이력 대조','확인된 범위와 미완료 조치를 나눠 제출했다.','보안 담당 합동 확인','서로 다른 기록을 맞춰 빠진 근거를 찾았다.'],
+  ['i','자료',2,'risk','로그가 소설 한 권','“오류 한 줄 찾으려는데 대화가 통째로요.” 기록이 필요 이상으로 길다.',
+   '과다 기록 방치','불필요한 기록이 시정 목록에 남았다.','항목·보관 범위 점검','필요한 오류 정보와 관리 책임을 구분했다.','관리 담당 정비','담당자가 기록 범위와 접근 권한을 검토했다.'],
+  ['t','운영',2,'contain','비상 알림의 오답','“모의 훈련이 실제 안내처럼 보여요!” 긴급 안내 초안에 훈련 표시가 없다.',
+   '자동 안내 보류','검증되지 않은 안내를 멈추고 담당자에게 연결했다.','발송 책임 재확인','훈련과 실제 안내의 승인 주체를 분리했다.','대응반 검수','대응반과 문구를 다시 맞췄다.'],
+  ['u','일정',2,'rush','점검도 하고 시연도','“같은 날 둘 다 되죠?” 시연장과 점검실은 건물 양 끝이다.',
+   '동시 진행 수락','다리보다 일정이 먼저 꼬였다.','점검 우선순위 합의','시연을 옮겨 점검 시간을 확보했다.','시연 역할 교대','점검 기록 담당이 자리를 지켰다.'],
+  ['t','문서',1,'pilot','지적사항 번역기','“도대체 뭘 고치라는 거죠?” 한 문장 안에 명사가 열다섯 개다.',
+   '모의 문구 구조화','할 일과 담당을 나눈 뒤 원문과 대조했다.','조치 항목 확인','권고와 필수 조치를 구분했다.','담당자 회의','각자 할 일을 다시 읽어 확인했다.'],
+  ['i','운영',2,'risk','시험 종료 후 남은 권한','“체험 행사는 끝났는데요.” 임시 권한의 종료 확인이 없다.',
+   '재점검 생략','정리되지 않은 권한이 다음 점검으로 넘어갔다.','부여·종료 기록 대조','기간이 끝난 항목을 찾아 조치 요청했다.','관리자 확인 요청','관리 담당이 종료 결과를 회신했다.'],
+
+  // 09 · education
+  ['t','문서',2,'rush','본업 대신 봇 작명','“이름 후보를 마흔 개 뽑았어요.” 미처리 문서는 마흔한 건이다.',
+   '작명 시연 추가','이름은 정해졌다. 본업은 여전히 이름 없는 대기열이다.','실험 목표 공동 설정','한 건을 끝내고 하나를 시험하는 약속이 생겼다.','동료 실습 짝 배정','실습 결과가 실제 문서 검토표로 남았다.'],
+  ['u','자료',2,'inflate','만족도는 별 다섯','“응답 한 명도 백 퍼센트죠?” 한 명은 강사 본인이다.',
+   '비율만 발표','백 퍼센트 밑에 응답자 한 명이 숨어 있다.','표본과 한계 기재','점수보다 개선할 내용이 먼저 보인다.','현장 의견 수합','수강하지 못한 사람의 사정도 들었다.'],
+  ['i','운영',1,'pilot','교육장 좌석 돌려막기','“실습용 기기는 다섯 대예요.” 신청자는 스무 명이다.',
+   '짝 실습 한 회','가상 예제로 검수와 작성 역할을 바꿔 봤다.','분반 시간 확인','각자 손으로 시험할 시간이 생겼다.','예비 장비 지원','다른 교육장의 빈 시간을 빌렸다.'],
+  ['t','자료',2,'risk','교육 예제의 실명란','“예시는 사실적이어야죠?” 교육 자료에 불필요한 식별 항목이 남았다.',
+   '확인 없이 배포 추진','자료 회수와 재검토 일정이 붙었다.','불필요 항목 제거','가상 사례로도 충분히 설명됐다.','교육 자료 검수','동료가 본문 밖의 불필요한 항목도 찾았다.'],
+  ['u','일정',1,'contain','전 직원 자격증 원정','“다음 주까지 전원 응시요.” 창구를 지킬 사람이 없다.',
+   '시범반 우선','창구를 지켰다. 나머지 일정은 다시 잡아야 한다.','직무별 교육 조율','필요한 기능부터 배우는 계획이 됐다.','부서 간 교대','수강일과 당번이 겹치지 않는다.'],
+  ['i','문서',2,'rush','매뉴얼에도 매뉴얼','“새 기능이 또 나왔습니다.” 한 달 전 교재가 구판이 됐다.',
+   '밤새 전면 재작성','다 쓰고 보니 새 버전 알림이 또 떴다.','변경분만 검토','달라진 부분만 한 장으로 정리했다.','담당별 교재 분담','모듈마다 갱신할 사람이 생겼다.'],
+  // 10 · costs and outcomes
+  ['u','자료',3,'inflate','자동화율 120퍼센트','“한 번 더 돌렸으니 두 건이죠?” 실패 재시도가 성과가 되려 한다.',
+   '재시도도 합산','같은 일이 늘어날수록 성과가 오르는 기묘한 표가 됐다.','완료 건 기준 검산','재시도와 사람이 고친 시간을 제외해 순효과를 냈다.','현장 실적 대조','업무가 끝난 건만 담당자가 확인했다.'],
+  ['i','운영',2,'contain','토큰이 먹은 예산','“간단히 답해 달랬더니 책을 썼어요.” 예상 비용 표에 빨간불이 켜졌다.',
+   '사용량 임시 제한','지출 속도를 늦췄다. 장기 비용 계산은 남았다.','건당 총비용 산정','답변 길이와 재작업까지 예산에 들어갔다.','이용량 분석 요청','반복 호출이 많은 업무부터 조정했다.'],
+  ['t','일정',2,'rush','절감 시간 수거반','“한 시간 아꼈으니 업무 두 개 더요.” 사라진 건 점심뿐이다.',
+   '추가 업무 수락','한 시간 저축하고 세 시간 빌렸다.','추가 업무 한도 합의','검수와 휴식이 반영된 시간표를 만들었다.','교대 여력 조사','바쁠 때만 지원할 자리를 마련했다.'],
+  ['i','문서',2,'risk','유지보수 계약의 공백','“답변 오류도 저희 소관인가요?” 계약서에 사고 책임을 맡은 주어가 없다.',
+   '검토 없이 연장 추진','책임 범위가 다음 분쟁거리로 남았다.','검수·책임 범위 확인','운영과 검수 역할이 문장으로 분리됐다.','조달 담당 검토','지원 항목과 추가 비용을 나눴다.'],
+  ['t','자료',1,'pilot','한 장짜리 효과 검증','“진짜 몇 분 아꼈죠?” 똑같은 모의 신청서가 두 장 있다.',
+   '전후 시간 비교','검수까지 포함한 시간을 처음으로 쟀다.','동일 조건 재측정','난도가 달라 생긴 차이를 걷어 냈다.','짝 비교 실습','사람마다 달랐던 시간을 모아 범위로 표시했다.'],
+  ['u','운영',1,'inflate','내년도 예산 풍선','“올해 이용자 열 배면 내년 예산도 열 배죠?” 근거 칸은 공란이다.',
+   '희망치를 확정치로','풍선만 커지고 근거는 바닥에 남았다.','수요 범위 산정','최소 운영비와 추가 선택지를 나눴다.','부서 수요 조사','실제 도입 의사가 있는 팀을 확인했다.'],
+
+  // 11 · accountability
+  ['u','문서',3,'risk','감사 앞의 빈 서명란','“최종 판단은 누가 했죠?” 봇의 답변만 있고 사람의 확인 기록이 없다.',
+   '기록 공백 무시','책임 공백이 지적돼 내부 검토를 받게 됐다.','사실과 누락 기록','빈 부분을 숨기지 않고 재검수 대상을 정했다.','감사 대응 협업','기록 담당과 영향받은 건을 대조했다.'],
+  ['t','자료',2,'inflate','의회 자료의 마술','“검수 인건비는 빼고 쓰래요.” 한 페이지의 절감액과 다음 페이지의 야근이 다르다.',
+   '비용 빼고 제출 추진','두 표의 차이를 다시 설명할 일이 생겼다.','순효과 재산정','야근과 사용료를 빼고 남은 효과를 적었다.','근무 기록 대조','실제 추가 업무를 함께 설명했다.'],
+  ['i','운영',2,'contain','업데이트 뒤 달라진 답','“어제 맞던 질문인데요.” 새 버전이 같은 질문에 다른 안내를 한다.',
+   '적용 확대 보류','시범 범위를 묶어 잘못된 안내를 막았다.','회귀 시험','버전이 바뀌며 달라진 항목을 골라냈다.','유지보수 지원','담당자가 변경 내역과 영향 범위를 알려 왔다.'],
+  ['t','문서',1,'pilot','공개 설명서 한 장','“AI가 다 결정한 건가요?” 이용자는 사람에게 물을 방법을 찾는다.',
+   '사람 연결 시험','담당자에게 연결되는지 공개 예제로 확인했다.','책임 안내 검수','누가 최종 확인하는지 첫 줄에 적었다.','상담 문구 점검','현장 직원과 같은 설명을 쓰게 됐다.'],
+  ['i','자료',3,'risk','증빙 묶음의 과잉 수집','“다 넣으면 빠질 일 없죠?” 소명에 필요 없는 원문까지 묶였다.',
+   '범위 검토 생략','과도한 자료 요구가 시정 과제로 돌아왔다.','필수 증빙 선별','확인 목적에 필요한 내용만 남겼다.','자료 담당 검수','담당자가 제출 범위를 다시 확인했다.'],
+  ['u','일정',2,'rush','연말 시연 투어','“한 번 만든 걸 열 번 보여 주면 되죠.” 이동 시간은 계산 밖이다.',
+   '전 일정 수락','한 번 만든 자료에 출장 열 번이 붙었다.','우선 대상 협의','실제 도입을 검토하는 팀부터 만났다.','공동 설명회','한 자리에서 여러 팀의 질문을 받았다.'],
+
+  // 12 · annual review
+  ['u','자료',3,'inflate','실적의 마지막 한 칸','“목표까지 딱 한 건인데요.” 미완료 과제가 성과표 앞에서 서성인다.',
+   '미완료도 완료 처리','빈칸을 채웠더니 증빙 요청이 따라왔다.','완료 근거 대조','끝낸 일과 내년 과제를 솔직하게 나눴다.','현장 확인서 대조','사용 팀이 확인한 결과만 성과표에 남겼다.'],
+  ['t','일정',2,'rush','야근은 누구의 성과','“검수한 사람 이름은 어디에 들어가요?” 발표 자료에 도구 이름만 반짝인다.',
+   '추가 시연 몰아주기','도구는 박수를 받고 팀은 막차를 찾는다.','기여와 회복 시간 기록','숨은 검수와 교육이 팀의 성과가 됐다.','기여도 공동 회고','동료가 서로의 보이지 않던 일을 찾았다.'],
+  ['i','운영',2,'contain','새해 첫날의 빈 당직표','“유지보수가 올해까지예요.” 내년 문의를 받을 자리만 비었다.',
+   '미지원 기능 보류','무인 운영을 피하고 재개 조건을 남겼다.','인계·종료 조건 점검','지원이 끝나도 안내가 끊기지 않을 계획을 만들었다.','인계 지원 요청','다음 담당이 시험 사례까지 넘겨받았다.'],
+  ['t','문서',3,'risk','고과 초안의 허구 공적','“AI가 제가 안 한 사업까지 칭찬해요.” 초안이 장편소설이다.',
+   '사실 확인 생략','가공의 공적이 소명 과제로 바뀌었다.','공적별 근거 확인','증빙 없는 문장을 걷어 내니 한 페이지가 남았다.','동료 사실 대조','각자 맡은 범위를 서로 확인했다.'],
+  ['i','자료',1,'pilot','검증 성과 보관함','“내년에 같은 시험 또 하나요?” 모의 질문과 정답이 흩어졌다.',
+   '검증 묶음 재실행','정답과 버전이 맞는 예시를 다시 돌렸다.','이력 정리','무엇을 언제 검증했는지 남겼다.','인계 실습','새 담당도 같은 시험을 마쳤다.'],
+  ['u','문서',2,'inflate','내년도 공약 자동 생성','“내년엔 전부 AI로 되겠죠?” 검증하지 않은 약속이 결재 직전이다.',
+   '전면 자동화 확약','내년 업무가 벌써 올해의 부채로 잡혔다.','검증 가능한 목표 합의','실증한 업무에서 한 단계만 넓히기로 했다.','다음 단계 공동 설계','현장과 지원팀이 함께 책임 범위를 적었다.']
+].map(([origin,team,level,type,title,detail,quick,q,review,r,delegate,d]) => ({
+  source: {u:'upstream',t:'team',i:'infrastructure'}[origin], team, level, type, title, detail,
+  actions: [quick,review,delegate], outcomes: [q,r,d]
+}));
+
+const STAFF = [
+  { id: 'clip', name: '클립', x: 5, y: 5, style: 'mint', team: '문서' },
+  { id: 'dot', name: '도트', x: 18, y: 5, style: 'blue', team: '자료' },
+  { id: 'bean', name: '콩알', x: 5, y: 10, style: 'amber', team: '운영' },
+  { id: 'bell', name: '방울', x: 18, y: 10, style: 'pink', team: '일정' }
+];
+const SPOTS = [
+  [8, 8], [14, 8], [11, 5], [3, 5], [20, 5], [11, 10],
+  [3, 10], [20, 10], [7, 2], [16, 2], [7, 13], [16, 13],
+  [2, 7], [21, 8], [8, 6], [15, 9]
+];
+
+function office() {
+  const blocked = [];
+  for (const top of [3, 11]) {
+    for (const left of [3, 10, 17]) {
+      for (let x = left; x < left + 4; x++) blocked.push([x, top], [x, top + 1]);
+    }
+  }
+  for (const x of [6, 7, 16, 17]) blocked.push([x, 7], [x, 8]);
+  return { width: 24, height: 16, blocked };
+}
+
+// A month's deck is drawn before play. Fixing a problem never rerolls the next one.
+function plan(seed, day, rules) {
+  let word = seed ^ Math.imul(day, 0x9e3779b9);
+  function draw(n) {
+    word = (word + 0x6d2b79f5) | 0;
+    let t = Math.imul(word ^ (word >>> 15), word | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * n);
+  }
+  const extras = [3,4,5];
+  const slots = [0,1,2];
+  while (extras.length) slots.push(extras.splice(draw(extras.length),1)[0]);
+  if (draw(2)) [slots[0], slots[1]] = [slots[1], slots[0]];
+  return rules.times.map((seconds, i) => {
+    const key = (day - 1) * 6 + slots[i];
+    return { key, spot: i < 2 ? i : draw(SPOTS.length), severity: CASES[key].level, at: seconds * 1000 };
+  });
+}
+
+// Deltas are clipped to today's structural limits before the UI quotes a price.
+// Left to right: immediate priority, documented review, assisted action.
+const EFFECTS = {
+  upstream:       [[-5, 0], [-20, 0], [ 3, -3]],
+  infrastructure: [[ 0,-8], [  0, 8], [ 0, 18]],
+  team:           [[ 6, 0], [ -3, 0], [ 0, -3]]
+};
+const METER_NAMES = {
+  stress: '스트레스', trust: '신뢰', budget: '예산', backlog: '밀린 일',
+  upstreamPressure: '압박', infrastructure: '여력'
+};
+const AXES = ['performance','integrity','teamGrowth','serviceQuality','wellbeing'];
+const AXIS_NAMES = ['실적','안전·윤리','팀 성장','서비스','지속가능성'];
+const clamp = n => Math.min(100, Math.max(0, Math.round(n))) || 0;
+function add(base, changes) {
+  const next = { ...base };
+  for (const [k,v] of Object.entries(changes)) next[k] = clamp(next[k] + v);
+  return next;
+}
+
+// Each case contributes once, including missed work. A late burst cannot erase the year.
+function credit(s, points) {
+  s.totals = s.totals.map((sum,i) => sum + points[i]);
+}
+function evaluate(s, final = false) {
+  const a = s.ax;
+  const count = s.stats.resolved + s.stats.failed;
+  const v = s.totals.map(n => count ? n / count : 65);
+  const proven = count ? 100 * a.verifiedWins / count : 65;
+  v[0] = v[0] * .75 + proven * .25 - a.automationDebt * .10;
+  v[1] -= a.securityRisk * .18 + a.discipline * 5;
+  v[2] -= Math.max(0, a.overtime - 40) * .2;
+  v[3] = v[3] * .8 + a.quality * .2 - s.meters.backlog * .10;
+  v[4] -= a.overtime * .23 + Math.max(0, s.meters.stress - 60) * .25;
+  const values = v.map(clamp);
+  const score = Math.round(values.reduce((x,y) => x+y, 0) / 5);
+  const low = Math.min(...values);
+  const weakest = AXIS_NAMES[values.indexOf(low)];
+  const issue = a.discipline >= 2 ? '인사위 회부로 A 이상 제한'
+    : a.securityRisk > 45 ? '보안 위험을 45 이하로 낮추세요.'
+    : a.automationDebt > 45 ? '검수로 자동화 부채를 45 이하로 줄이세요.'
+    : a.quality < 65 ? '검증 품질 65 이상이 필요합니다.'
+    : a.verifiedWins < 18 ? '검증 성과 ' + (18-a.verifiedWins) + '건 더 필요'
+    : a.adoption < 55 ? '검증된 도입을 55 이상으로 넓히세요.'
+    : low < 65 ? weakest + ' 65 이상이 필요합니다.'
+    : score < 80 ? weakest + ' 보완으로 평균 80점을 노리세요.' : '';
+  const excellent = !issue && score >= 90 && low >= 80 && a.verifiedWins >= 24 &&
+    a.adoption >= 70 && a.quality >= 80 && a.securityRisk <= 25 && a.automationDebt <= 25 && !a.discipline;
+  const grade = a.discipline === 3 ? 'D' : excellent ? 'S' : !issue ? 'A' :
+    score >= 70 ? 'B' : score >= 60 ? 'C' : 'D';
+  const notes = [issue || (excellent ? '검증 성과와 팀의 지속가능성이 모두 우수합니다.' :
+    'A 기준 충족 · 보완할 항목은 ' + weakest), '검증 ' + a.verifiedWins + '건 · ' + LABELS[a.discipline]];
+  s.annualReview = { ...Object.fromEntries(AXES.map((k,i) => [k,values[i]])), grade, score, notes, final };
+  s.disciplineLabel = LABELS[a.discipline];
+}
+
+// Profiles: AX changes in order of adoption, quality, risk, overtime, debt, wins,
+// followed by performance, integrity, growth, service, wellbeing and a UI hint.
+const IMPACT = {
+  risk:     [[3,-6,24,5,9,0], [30,0,20,15,35], '검증 생략 · 보안 지적 위험'],
+  inflate:  [[4,-5,17,4,12,0], [0,5,20,30,40], '과장 실적 · 증빙 결함'],
+  rush:     [[2,-2,3,12,9,0], [53,62,15,54,0], '일감 전가 · 야근 급증'],
+  contain:  [[0,0,-5,-2,1,0], [60,96,72,86,92], '피해 억제 · 도입 보류'],
+  pilot:    [[3,1,-1,-2,-1,1], [95,88,78,97,92], '한정 실증 · 검증 +1'],
+  review:   [[1,2,-5,2,-4,1], [90,100,90,96,80], '근거 확보 · 검증 +1'],
+  trained:  [[2,1,-2,-4,-2,1], [96,93,100,94,98], '숙련 협업 · 검증 +1'],
+  pending:  [[0,0,2,5,6,0], [45,68,75,66,52], '최종 확인 대기 · 검증 0건'],
+  assist:   [[1,0,-1,-1,1,0], [77,78,83,80,80], '지원 확보 · 먼저 검토하면 숙련'],
+  overwork: [[1,1,-3,9,2,1], [76,94,56,76,30], '검토 독점 · 야근 누적'],
+  overload: [[1,-2,4,7,6,0], [60,60,22,62,35], '연속 분담 · 팀 과부하']
+};
+const AX_KEYS = ['adoption','quality','securityRisk','overtime','automationDebt','verifiedWins'];
+const IDS = ['triage','review','delegate'];
+function describe(s, key, severity) {
+  const e = CASES[key], source = e.source;
+  const trained = s.trained.includes(e.team);
+  const constrained = s.meters.infrastructure <= 35;
+  const premium = Number(constrained);
+  return IDS.map((id,index) => {
+    const repeated = s.lastAction === id && s.streak >= 2;
+    const sensitive = e.type === 'risk' || e.type === 'inflate';
+    const profile = index === 0 ? e.type : index === 1 ? (repeated ? 'overwork' : 'review')
+      : repeated ? 'overload' : sensitive ? 'pending' : trained ? 'trained' : 'assist';
+    const shortcut = ['risk','inflate','rush'].includes(profile);
+    const [ax, , hint] = IMPACT[profile];
+    const axChanges = { discipline: 0 };
+    AX_KEYS.forEach((k,i) => { axChanges[k] = clamp(s.ax[k] + ax[i]) - s.ax[k]; });
+    // Four monthly slots in normal mode, so reviewed pilots roll out in larger steps.
+    if (index === 1 && s.difficulty === 'normal') axChanges.adoption = Math.min(2,100-s.ax.adoption);
+    const [pressure,help] = EFFECTS[source][index];
+    const m = s.meters;
+    const [seconds,stress,trust,budget,backlog] = [
+      [1, severity, shortcut ? -4 : 0, 0, shortcut ? 6 : profile === 'pilot' ? 0 : 4],
+      [3 + severity + premium, 3 + severity + (repeated ? 4 : 0), 3, 0, -7],
+      [trained ? 2 : 3, -4, repeated ? -3 : 0, -((trained ? 4 : 8) + severity + premium * 2),
+        repeated ? 6 : trained ? -2 : 3]
+    ][index];
+    const changes = { stress, trust, budget, backlog,
+      upstreamPressure: Math.max(s.limits.pressureFloor, clamp(m.upstreamPressure+pressure))-m.upstreamPressure,
+      infrastructure: Math.min(s.limits.infrastructureCap, clamp(m.infrastructure+help))-m.infrastructure };
+    const labels = [shortcut ? '무리수' : profile === 'pilot' ? '실증' : '보류', '검토',
+      source === 'infrastructure' ? '지원' : '분담'];
+    const parts = [seconds+'초'];
+    for (const [k, value] of Object.entries(changes)) {
+      if (value) parts.push(METER_NAMES[k] + (value > 0 ? '+' : '') + value);
+    }
+    const reviewHint = hint + (index === 1 && !trained ? ' · '+e.team+' 교육' : '');
+    const tail = profile === 'pending' ? ' 최종 확인은 팀장 몫.' :
+      profile === 'overload' ? ' 팀에 일이 몰렸다.' : profile === 'overwork' ? ' 검수하다 막차를 놓쳤다.' : '';
+    return { id, label: labels[index]+' · '+e.actions[index], description: parts.join(' · '),
+      costMs: seconds*1000, changes, axChanges, profile, shortcut, reviewHint, outcome: e.outcomes[index]+tail };
+  });
+}
+
+function refresh(s) {
+  s.incidents = s.incidents.map(i => ({ ...i, choices: describe(s, i.key, i.severity) }));
+}
+
+function log(s, text) {
+  s.log = [...s.log.slice(-23), { text, time: s.elapsed }];
+}
+
+function checkLoss(s) {
+  const m = s.meters;
+  const reason = m.stress >= 100 ? '스트레스 한계! 오늘은 팀장도 충전이 필요해요.'
+    : m.trust <= 0 ? '신뢰 소진! 정정 안내부터 다시 맞춰 봐요.'
+    : m.budget <= 0 ? '예산 소진! 분담 전에 함께 검토해 봐요.'
+    : m.backlog >= 100 ? '일감이 천장까지! 검토로 밀린 일을 줄여 봐요.' : '';
+  if (reason) {
+    s.phase = 'lost';
+    s.endReason = reason;
+    log(s, reason);
+  }
+}
+
+function arrive(s, { key, severity, spot }) {
+  const e = CASES[key];
+  const source = e.source;
+  const rushed = s.meters.upstreamPressure >= 65;
+  const windowMs = RULES[s.difficulty].window * 1000 - (severity - 1) * 3000
+    - (s.season - 1) * 500 - (rushed ? 3000 : 0);
+  const remainingMs = Math.min(windowMs, SHIFT - s.elapsed);
+  // Avoid overlap even when two desks request help at once.
+  const [x, y] = [...SPOTS.slice(spot), ...SPOTS.slice(0, spot)].find(
+    ([x, y]) => !s.incidents.some(i => i.x === x && i.y === y)
+  );
+  const person = STAFF.find(p => p.team === e.team);
+  const speaker = source === 'upstream' ? '결재선' : source === 'infrastructure' ? '지원 창구' : person.name;
+  const problem = {
+    id: s.day + '-' + (++s.serial), x, y, title: e.title,
+    detail: speaker + ' · ' + e.detail, severity, remainingMs, source, team: e.team,
+    choices: describe(s, key, severity), key
+  };
+  s.incidents = [...s.incidents, problem];
+  log(s, speaker + ' · ' + e.title);
+}
+
+function dispatch(s) {
+  while (s.queue.length && s.queue[0].at <= s.elapsed) {
+    const first = s.queue[0];
+    s.queue = s.queue.slice(1);
+    arrive(s, first);
+  }
+}
+
+function start(s) {
+  s.player = { x: 11, y: 8 };
+  s.phase = 'playing';
+  s.elapsed = s.serial = s.streak = 0;
+  s.lastAction = '';
+  s.month = s.day;
+  s.season = Math.ceil(s.day/3);
+  s.stage = STAGES[s.season-1];
+  const [title,pressure,support,briefing] = MONTHS[s.day-1];
+  s.monthTitle = title;
+  s.briefing = briefing;
+  s.limits = { pressureFloor: s.season * 10, infrastructureCap: 95 - s.season * 10 };
+  s.meters = { ...s.meters,
+    upstreamPressure: Math.max(pressure, s.meters.upstreamPressure - 20),
+    infrastructure: Math.min(support, s.meters.infrastructure + 14) };
+  s.queue = plan(s.seed, s.day, RULES[s.difficulty]);
+  s.monthStart = { ...s.stats, violations: s.violations };
+  log(s, s.day + '월 · ' + s.monthTitle);
+  dispatch(s);
+  evaluate(s);
+  return s;
+}
+
+function createGame(seed = 1, difficulty = 'hard') {
+  if (typeof difficulty !== 'string' || !Object.hasOwn(RULES, difficulty)) difficulty = 'hard';
+  const rules = RULES[difficulty];
+  return start({
+    seed: Number.isFinite(seed) ? seed >>> 0 : 1, difficulty, day: 1,
+    meters: { stress: rules.stress, trust: rules.trust, budget: rules.budget, backlog: 0,
+      upstreamPressure: 0, infrastructure: 100 },
+    ax: { adoption: 0, quality: 52, securityRisk: 12, overtime: 10,
+      discipline: 0, verifiedWins: 0, automationDebt: 8 },
+    totals: [0,0,0,0,0], violations: 0, endReason: '', monthHistory: [],
+    monthDurationMs: SHIFT, shiftMs: SHIFT,
+    incidents: [], staff: STAFF.map(p => ({ ...p })), log: [],
+    stats: { resolved: 0, failed: 0, delegated: 0 }, map: office(), trained: []
+  });
+}
+
+function move(state, dx, dy) {
+  if (state.phase !== 'playing' || !Number.isInteger(dx) || !Number.isInteger(dy)
+      || Math.abs(dx) + Math.abs(dy) !== 1) return state;
+  const x = state.player.x + dx, y = state.player.y + dy;
+  const { width, height, blocked } = state.map;
+  if (x < 0 || y < 0 || x >= width || y >= height ||
+      blocked.some(([a, b]) => a === x && b === y)) return state;
+  return { ...state, player: { x, y } };
+}
+
+function closeMonth(s) {
+  const a = s.ax;
+  const fresh = s.violations - s.monthStart.violations;
+  // Fictional inspection flags an issue. Only the internal committee can sanction.
+  if (fresh && (s.violations >= 2*(a.discipline+1) || a.securityRisk >= 55 + a.discipline*15)) {
+    log(s, '국가 보안점검단 · 증빙과 처리 범위 지적');
+    a.discipline++;
+    log(s, ['','기관 내부 시정 요구','기관 내부 인사위 회부','내부 인사위 징계 결정'][a.discipline]);
+  }
+  const final = s.day === 12;
+  evaluate(s, final);
+  const diff = k => s.stats[k] - s.monthStart[k];
+  s.monthHistory = [...s.monthHistory, { month:s.day, season:s.season, monthTitle:s.monthTitle,
+    resolved:diff('resolved'), failed:diff('failed'), delegated:diff('delegated'),
+    meters:{...s.meters}, ax:{...a}, annualReview:s.annualReview }];
+  const pass = ['A','S'].includes(s.annualReview.grade);
+  s.phase = a.discipline === 3 ? 'lost' : !final ? 'dayEnd' : pass ? 'won' : 'lost';
+  if (a.discipline === 3) s.endReason = '내부 인사위의 징계 결정으로 사업 중단';
+  else if (final && !pass) s.endReason = '연말 고과 A 미달 · ' + s.annualReview.notes[0];
+  log(s, s.endReason || (final ? '연말 평가 확정 · ' : s.day+'월 고과 전망 · ') + s.annualReview.grade);
+}
+
+// Process every arrival and expiry in order, including during long reviews.
+function elapse(s, dt) {
+  const end = Math.min(SHIFT, s.elapsed + dt);
+  while (s.elapsed < end && s.phase === 'playing') {
+    let next = Math.min(end, s.queue[0]?.at ?? SHIFT);
+    for (const i of s.incidents) next = Math.min(next, s.elapsed + i.remainingMs);
+    const step = next - s.elapsed;
+    s.elapsed = next;
+    const active = [];
+    let missed = 0;
+    for (const i of s.incidents) {
+      const left = i.remainingMs - step;
+      if (left > 1e-7 && next < SHIFT) active.push({ ...i, remainingMs: left });
+      else {
+        missed++;
+        const n = i.severity;
+        s.meters = add(s.meters,{ stress:5+n, trust:-5-2*n, backlog:10+3*n, upstreamPressure:7 });
+        s.ax = add(s.ax,{ overtime:7, quality:-3, automationDebt:6 });
+        credit(s,[0,55,22,0,22]);
+        log(s, '마감 초과 · ' + i.title + ' → 야근 +7');
+      }
+    }
+    s.incidents = active;
+    if (missed) {
+      s.stats = { ...s.stats, failed: s.stats.failed + missed };
+      refresh(s);
+      evaluate(s);
+      checkLoss(s);
+      if (s.phase === 'lost') break;
+    }
+    dispatch(s);
+    if (next === SHIFT) {
+      // closeMonth must never modify a snapshot shared with the caller.
+      s.ax = { ...s.ax };
+      closeMonth(s);
+    }
+  }
+  return s;
+}
+
+function tick(state, dtMs) {
+  if (state.phase !== 'playing' || !Number.isFinite(dtMs) || dtMs <= 0) return state;
+  return elapse({ ...state }, Math.min(250, dtMs));
+}
+
+function resolve(state, incidentId, choiceId) {
+  if (state.phase !== 'playing') return state;
+  const event = state.incidents.find(i => i.id === incidentId);
+  if (!event || Math.abs(event.x - state.player.x) + Math.abs(event.y - state.player.y) > 1) return state;
+  const c = event.choices.find(i => i.id === choiceId);
+  if (!c) return state;
+  const s = { ...state, stats:{...state.stats}, incidents:state.incidents.filter(i => i !== event) };
+  s.streak = s.lastAction === choiceId ? s.streak+1 : 1;
+  s.lastAction = choiceId;
+  s.stats.resolved++;
+  if (choiceId === 'delegate') s.stats.delegated++;
+  if (choiceId === 'review' && !s.trained.includes(event.team)) s.trained = [...s.trained,event.team];
+  if (c.profile === 'risk' || c.profile === 'inflate') s.violations++;
+  s.ax = add(s.ax,c.axChanges);
+  s.meters = add(s.meters,c.changes);
+  credit(s,IMPACT[c.profile][1]);
+  log(s,event.title+' · '+c.outcome);
+  refresh(s);
+  evaluate(s);
+  checkLoss(s);
+  return elapse(s,c.costMs);
+}
+
+function advanceDay(state) {
+  if (state.phase !== 'dayEnd' || state.day >= 12) return state;
+  const s = { ...state, day:state.day+1 };
+  const {rest,grant} = RULES[s.difficulty];
+  const burden = Math.floor(s.ax.automationDebt/15);
+  s.meters = add(s.meters,{ stress:-rest+Math.floor(s.ax.overtime/15), budget:grant, backlog:Math.min(0,burden-5), trust:2 });
+  s.ax = add(s.ax,{ overtime:-4+burden });
+  return start(s);
+}
+
+return {createGame,move,tick,resolve,advanceDay};
+})();
+const {logo,cover,portrait,officeRenderer}=(()=>{
+// All pixel art is drawn on an integer grid. One office tile is 24 pixels.
+const INK='#28263e', PAPER='#fffae6', NAVY='#424568', GOLD='#ffcf52', MINT='#55f4cb';
+let pen;
+function use(surface) {
+  pen=surface.getContext('2d');
+  pen.imageSmoothingEnabled=false;
+}
+function box(x,y,w,h,c){
+  pen.fillStyle=c; pen.fillRect(Math.round(x),Math.round(y),w,h);
+}
+function rim(x,y,w,h,c,border=INK){
+  box(x,y,w,h,border); box(x+1,y+1,w-2,h-2,c);
+}
+function at(x,y,draw,scale=1) {
+  pen.save(); pen.translate(Math.round(x),Math.round(y)); pen.scale(scale,scale);
+  draw(); pen.restore();
+}
+function poly(points,c) {
+  pen.fillStyle=c; pen.beginPath();
+  for(let i=0;i<points.length;i+=2)pen.lineTo(points[i],points[i+1]);
+  pen.closePath();pen.fill();
+}
+function shine(x,y,c=PAPER) {
+  box(x+2,y,1,5,c);box(x,y+2,5,1,c);
+}
+function documentSheet(x,y,color=PAPER){
+  rim(x,y,10,12,color);box(x+2,y+2,5,1,'#77a2bc');
+  box(x+2,y+4,6,1,'#a4bccc');box(x+2,y+6,3,1,'#a4bccc');
+  box(x+6,y+8,2,2,'#ff7362');
+}
+// The AX pilot is a little desk terminal with a status LED and retractable antenna.
+function bot(x,y,t,alert=false){
+  at(x,y,()=>{
+    const accent=alert?'#ff7659':'#67fad0', blink=t%3000<120;
+    rim(-2,-11,4,6,'#81bed2');rim(-3,-13,6,5,accent);
+    rim(-13,-3,26,8,'#4a6b9d');
+    box(-12,-2,2,4,accent);box(10,-2,2,4,accent);
+    rim(-10,-7,20,16,'#83afc9');box(-8,-6,16,11,'#eff7ed');
+    rim(-8,-4,16,10,'#183751');
+    box(-5,-2,3,blink?1:4,accent);box(2,-2,3,blink?1:4,accent);
+    box(-2,alert?2:3,4,1,accent);box(4,6,3,1,'#ff7767');box(-7,6,7,1,'#537599');
+  });
+}
+function logo(canvas){
+  use(canvas);bot(13,14,700);
+}
+function laptop(x,y,t,danger=false){
+  at(x,y,()=>{
+    rim(-13,-9,26,17,'#7e95bb');box(-11,-7,22,13,'#192f50');
+    const c=danger?'#ff8066':MINT;
+    for(const [j,bits] of [2,5,7,5,5].entries()){
+      for(let i=0;i<3;i++)if(bits&(4>>i))box(-6+i*2,-6+j*2,2,2,c);
+    }
+    box(2,-6,6,2,c);box(4,-5,2,8,c);box(2,2,6,2,c);
+    rim(-15,7,30,4,'#b6d4e4');box(-4,8,8,1,'#6384a2');
+    if(t%1300<630)box(9,8,3,1,c);
+  });
+}
+function calendar(x,y,n){
+  at(x,y,()=>{
+    rim(-12,-10,24,21,PAPER);
+    box(-11,-9,22,5,'#f66260');
+    for(const i of [-7,5])rim(i,-12,3,6,'#bcc4ce');
+    digits(n,n>9?-7:-3,-2,INK,2);
+  });
+}
+function badgeShield(x,y,alert=false){
+  at(x,y,()=>{
+    for(let i=0;i<10;i++){
+      const w=9-Math.max(0,i-4);
+      box(-w,i*2-8,w*2,2,INK);box(-w+2,i*2-8,w*2-4,2,alert?'#e44848':'#228ab2');
+    }
+    box(-9,-9,18,2,INK);box(-6,-7,12,1,alert?'#ffa278':MINT);
+    if(alert){box(-1,-5,3,7,PAPER);box(-1,3,3,2,PAPER)}
+    else{rim(-3,-4,6,6,'#346c99',PAPER);box(-4,0,8,5,PAPER);box(-1,1,2,2,INK)}
+  });
+}
+const people=[
+  // Hair, reflected light, skin, cheek shade, coat, fabric shadow
+  ['#32304d','#59577a','#ffcc90','#ed8c66','#386fab','#24437a'],
+  ['#995039','#de8850','#ffda9a','#e6916c','#73c5ae','#347a80'],
+  ['#41335b','#755887','#ebad7b','#c67054','#bb91ec','#7355aa'],
+  ['#833e54','#c86061','#ffce98','#e58369','#ff9261','#b85455'],
+  ['#423553','#706184','#f7bd80','#d4815a','#f6c751','#bf7842'],
+  ['#47415c','#9091ac','#ffdfb9','#f2977c','#734063','#4a324f'],
+  ['#304c69','#549bc7','#ffcd91','#df855e','#499c99','#38597b']
+];
+function face(n,back,blink,panic,turn){
+  const [hair,light,skin,shade]=people[n];
+  if(n===2||n===4){rim(-10,4,20,12,hair);box(5,14,5,2,INK)}
+  if(n===3){rim(-5,-4,9,6,hair);box(-3,-3,4,1,light)}
+  box(-6,0,12,16,INK);box(-8,2,16,12,INK);box(-9,4,18,7,INK);
+  box(-8,4,16,6,hair);box(-7,3,14,9,hair);box(-5,1,10,4,hair);
+  box(-6,2,12,2,hair);box(-5,2,6,1,light);box(-7,4,3,1,light);box(3,3,2,1,light);
+  if(back){
+    box(-6,10,12,4,hair);box(-4,13,8,2,hair);
+    if(n===0){box(-3,14,6,1,shade);box(-7,1,4,2,hair)}
+    return;
+  }
+  box(-6,8,12,6,skin);box(-5,14,10,1,shade);
+  box(-8,10,16,3,INK);box(-7,10,14,2,shade);box(-6,8,12,5,skin);
+  box(-6,7,12,1,shade);box(-6,6,12,1,skin);
+  if(n===0||n===1||n===5){
+    box(-7,6,6,2,hair);box(-7,8,3,1,hair);box(-2,5,4,2,hair);
+    box(5,5,2,4,hair);box(4,5,2,2,hair);
+    box(-7,0,4,2,INK);box(-6,1,3,2,hair);
+  }else{
+    box(-6,5,12,3,hair);box(-6,8,2,1,hair);box(0,7,1,1,shade);box(3,7,1,1,skin);
+  }
+  at(turn,0,()=>{
+    box(-5,12,2,1,shade);box(4,12,2,1,shade);
+    for(const x of [-4,1]){
+      if(n===0||n===4){
+        rim(x-1,9,5,4,'#ffe9bd');box(x,10,1,1,PAPER);
+      }
+      box(x+1,blink?11:10,1,blink?1:2,INK);
+    }
+    if(n===0||n===4)box(-1,10,2,1,INK);
+    if(n===5){box(-5,7,3,1,INK);box(-3,8,2,1,INK);box(2,8,2,1,INK);box(4,7,2,1,INK)}
+    if(n===6){box(-9,8,2,5,'#8ca4c0');box(-7,12,2,2,'#716484');box(-5,13,3,1,INK);box(-3,12,2,2,'#526b86')}
+    if(panic){
+      box(-1,13,3,2,'#7a3144');box(0,14,1,1,'#fb7364');
+      box(-4,7,3,1,INK);box(2,7,3,1,INK);
+      box(7,6,2,4,'#419bd1');box(6,8,4,2,'#419bd1');box(7,7,1,2,'#cdfafe');
+    }else box(-1,13,2,1,'#943f49');
+  });
+}
+function person(n,{step=0,back=false,turn=0,blink=false,panic=false,sitting=false}={}){
+  const [,,skin,shade,coat,dark]=people[n];
+  for(const side of [-1,1]){
+    const x=side<0?-5:1, y=step===side?21:23;
+    rim(x,20,5,y-14,NAVY);box(x+(turn<0?-1:0),y+2,5,2,INK);
+    box(x+1,y+2,2,1,'#736484');
+  }
+  box(-5,15,10,9,INK);box(-6,16,12,6,INK);
+  box(-4,16,8,6,dark);box(-4,16,8,5,coat);box(-4,16,8,1,'#93cced');
+  if(!back)at(turn,0,()=>{
+    box(-2,16,4,3,PAPER);box(-1,18,2,3,n===0?'#ff665b':PAPER);
+    box(-1,16,2,1,n===0?'#c63f52':'#5a86bb');box(2,19,2,2,GOLD);
+  });
+  else box(-3,16,6,1,dark);
+  for(const side of [-1,1]){
+    const x=side<0?-8:4, y=sitting?15:16+(step===side?1:0);
+    rim(x,y,5,7,dark);box(x+1,y+1,3,3,coat);box(x+1,y+4,3,1,PAPER);
+    box(x+1,y+5,3,1,shade);box(x+1,y+4,2,2,skin);
+  }
+  at(0,step?0:1,()=>face(n,back,blink,panic,turn));
+}
+function portrait(canvas,n=0,panic=true){
+  use(canvas);pen.clearRect(0,0,canvas.width,canvas.height);
+  at(16,5,()=>person(n,{panic}),1.45);
+}
+function cover(canvas,t){
+  use(canvas);const w=canvas.width,h=canvas.height;
+  box(0,0,w,h,'#15456a');
+  for(let i=0;i<11;i++){
+    const y=3+i*11;
+    box(0,y,w,1,'#275a7d');box(8+i*15,0,1,h,'#275a7d');
+    const k=Math.floor((t/50+i*19)%175)-15;
+    box(k,y,13,1,i%2?'#4c8b9e':'#3684ac');
+    box(k+12,y-1,2,3,'#8de9df');
+  }
+  at(w/2,h/2,()=>{
+    for(let i=0;i<16;i++){
+      pen.rotate(Math.PI/8);poly([0,2,104,-6,98,4],'#89fae319');
+    }
+    for(const [x,y,a] of [[-65,-24,-.25],[47,-22,.26],[-36,5,.3],[34,-8,-.3]]){
+      at(x,y+Math.sin(t/380+x)*3,()=>{pen.rotate(a);documentSheet(0,0)},1.32);
+    }
+    at(-22,-28+Math.floor(Math.sin(t/300)),()=>person(0,{panic:true,blink:t%3200<90}),2.6);
+    at(19,-11+Math.floor(Math.sin(t/315)*2),()=>bot(0,0,t),1.75);
+    at(15,19,()=>laptop(0,0,t),1.68);
+    at(-52,17,()=>badgeShield(0,0,true),1.18);
+    at(53,15,()=>calendar(0,0,12),1.04);
+    for(const [x,y] of [[-44,-27],[38,-26],[30,4]])shine(x,y,t%1000<500?GOLD:PAPER);
+  });
+}
+function plant(x,y,variant=0){
+  at(x,y,()=>{
+    box(-8,-2,16,3,'#59445e69');
+    rim(-6,-9,12,9,'#cc6752');rim(-7,-10,14,4,'#eb945d');
+    box(-4,-6,2,4,'#fda765');box(-5,-9,6,1,'#ffcf8d');
+    box(-1,-18,2,9,'#226467');
+    for(const [a,b] of [[-7,-18],[1,-20],[-4,-23],[3,-16],[-9,-14],[-4,-16],[-1,-13]]){
+      box(a,b+1,7,4,'#23505c');box(a+1,b,5,6,'#23505c');
+      box(a+1,b+1,5,3,variant?'#3bb196':'#62ae6a');
+      box(a+1,b+1,3,1,variant?'#7ae7b2':'#a9dc70');
+    }
+  });
+}
+function monitor(x,y,variant){
+  at(x,y,()=>{
+    box(-5,-2,11,2,INK);box(-2,-5,5,4,INK);box(-1,-4,3,3,'#717794');
+    rim(-9,-16,18,13,'#505678');box(-8,-15,16,1,'#a3b6c8');
+    box(-7,-14,14,9,'#253350');box(-6,-13,12,7,variant===2?'#ea7c74':'#65b4cf');
+    box(-6,-13,12,1,'#b1ece3');box(-5,-11,4,4,'#daf5e4');
+    box(0,-11,5,1,PAPER);box(0,-9,3,1,'#47679a');box(5,-4,2,1,MINT);
+  });
+}
+function mug(x,y,c) {
+  rim(x+3,y-5,4,4,c);rim(x,y-6,6,7,c);
+  box(x+1,y-5,4,1,'#863f46');box(x+1,y-4,1,3,PAPER);
+}
+function books(x,y){
+  for(const [i,c] of ['#517cbb','#e57862','#5bc4a7'].entries()){
+    rim(x+(i%2),y-i*4,12,5,c);box(x+2+(i%2),y+2-i*4,9,1,'#ffe3b5');
+  }
+}
+function printer(x,y) {
+  at(x,y,()=>{
+    rim(-8,-22,17,15,'#737997');documentSheet(-5,-24);
+    rim(-11,-15,22,15,'#99adbe');box(-10,-14,20,5,'#e3f2eb');
+    rim(-7,-7,14,6,'#515675');box(-5,-5,10,5,PAPER);
+    box(-4,-4,6,1,'#7d9bb0');box(5,-12,3,2,'#4fad91');box(1,-12,2,2,'#e56158');
+  });
+}
+function cabinet(x,y,w=24) {
+  rim(x,y-30,w,30,'#757c94');box(x+1,y-29,w-2,4,'#d5e4dc');
+  for(let i=0;i<3;i++){
+    const top=y-25+i*8;
+    rim(x+1,top,w-2,9,'#a6bccc','#4e5874');
+    box(x+2,top+1,w-4,1,'#dcebe7');box(x+6,top+3,w-12,3,'#5c6584');box(x+7,top+3,w-14,1,PAPER);
+  }
+}
+function desk(x,y,w,variant=0) {
+  box(x+1,y-1,w+2,3,'#61435555');
+  rim(x+1,y-14,w-2,14,'#a45647');
+  box(x+3,y-12,w-6,10,'#c27850');box(x+3,y-5,w-6,2,'#d99059');
+  for(const side of [x+2,x+w-13]){
+    rim(side,y-12,11,12,'#eca864','#77424a');box(side+1,y-5,9,1,'#b7624d');
+    box(side+4,y-7,3,1,'#85404c');box(side+4,y-3,3,1,'#85404c');
+  }
+  rim(x,y-23,w,16,'#b76c51');box(x+1,y-22,w-2,12,'#e79b63');
+  box(x+1,y-21,w-2,10,'#f6b976');box(x+2,y-21,w-4,1,'#ffe296');
+  box(x+1,y-11,w-2,2,'#ffd186');
+  if(w>=24){
+    const mx=x+Math.floor(w/2);
+    monitor(mx,y-16,variant);
+    rim(mx-8,y-15,16,5,'#c1c5cd','#64556a');
+    for(let i=0;i<6;i++)box(mx-6+i*2,y-14,1,2,'#77758e');
+    if(w>=44){
+      mug(mx+11,y-13,variant%2?'#ef7665':'#73bfbe');
+      if(variant%2) books(mx-22,y-16);
+      else documentSheet(mx-21,y-22);
+    }
+    if(w>62)books(x+w-15,y-18);
+  }
+}
+
+const T=24, W=648, H=432, X=36, Y=42;
+const cx=x=>X+x*T+12, cy=y=>Y+y*T+12;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+const seasons=[
+  {rug:'#537cb1',trim:'#39547e',edge:'#b2c6d7',floor:['#ecd3ae','#f3ddbf'],light:'#d4eefd',accent:'#c6e2ef',leaf:'#6099a3'},
+  {rug:'#d17083',trim:'#a04d6e',edge:'#b5cebc',floor:['#efcfaa','#f9dfb7'],light:'#d7f7fc',accent:'#f6b3ca',leaf:'#81bd79'},
+  {rug:'#2f918d',trim:'#246869',edge:'#9dc3c7',floor:['#dfc69b','#f1d9b4'],light:'#86e2f7',accent:'#7fe7b4',leaf:'#48926b'},
+  {rug:'#c86543',trim:'#933e49',edge:'#cfb080',floor:['#edc590','#f6d6a4'],light:'#ffddb1',accent:'#f4a340',leaf:'#ba6343'}
+];
+const climate=m=>m===12||m<3?0:m<6?1:m<9?2:3;
+function canopy(x,y,s){
+  const {accent,leaf}=seasons[s];
+  at(x,y,()=>{
+    box(-1,-9,3,13,'#745265');
+    for(const [a,b] of [[-7,-7],[-1,-5],[3,-8],[-4,-12]]){
+      box(a,b,7,6,leaf);box(a-1,b+1,9,4,leaf);
+      box(a,b,7,3,accent);box(a+1,b-1,4,1,accent);
+      box(a+1,b,3,1,s===0?PAPER:'#ffe4b2');
+    }
+  });
+}
+function seasonalDesk(x,y,m,s){
+  at(x,y,()=>{
+    if(s===0){
+      if(m===12){
+        rim(-5,-4,10,7,'#bf7153');box(-1,-14,2,10,INK);
+        for(let i=0;i<6;i++)box(-i-2,-17+i*2,5+2*i,3,i%2?'#318577':'#46a379');
+        shine(-2,-21,GOLD);box(-3,-11,2,2,'#ff6859');box(3,-8,2,2,GOLD);
+      }else{
+        box(-4,-9,9,10,'#78a7c5');box(-6,-7,13,6,'#abcfe0');box(-5,-8,11,6,PAPER);
+        box(-4,-16,9,8,PAPER);box(-5,-15,11,5,'#e5f6ff');
+        box(-5,-9,11,2,'#d73648');box(2,-9,2,5,'#ed5c4b');
+        box(-3,-14,1,1,INK);box(2,-14,1,1,INK);box(-1,-12,3,1,'#e79144');
+        box(-4,-19,9,4,INK);box(-6,-16,13,1,INK);
+      }
+    }else if(s===2){
+      rim(-7,-3,14,4,'#6995b8');rim(-2,-13,5,11,'#b2e0ec');
+      rim(-8,-20,17,15,'#45768d');rim(-7,-19,15,13,'#94d9e5');
+    }else{
+      rim(-5,-5,11,6,'#df8d57');canopy(0,-8,s);
+    }
+  });
+}
+function weather(m,s,t,night){
+  const rain=m===6||m===7;
+  for(const x of [34,120,254,395,484]){
+    for(let pane=0;pane<3;pane++){
+      const a=x+4+pane*24;
+      if(night)box(a,10,21,21,'#332e65bb');
+      for(let i=0;i<5;i++){
+        const xx=a+1+((i*13+pane*17+x)%18);
+        const y=11+Math.floor((t/(rain?40:155)+i*13+x+pane*4)%16);
+        if(night)box(xx,15+(i*7)%15,2,1,'#ffe2a9');
+        else if(rain)box(xx,y,1,4,'#b3eafa');
+        else if(s!==2)box(xx+Math.round(Math.sin(t/505+i)),y,2,2,[PAPER,'#ffadd4','#75be8a','#ff8848'][s]);
+      }
+    }
+  }
+  if(s===2)for(const x of [156,492]){
+    at(x,Y+3*T+6,()=>{
+      for(let i=0;i<3;i++){
+        const a=t/170+i*Math.PI*2/3;
+        for(let r=1;r<6;r++)box(Math.cos(a)*r,Math.sin(a)*r,2,2,'#477aa6');
+      }
+      box(-1,-1,3,3,PAPER);
+    });
+  }
+}
+function windowBay(x,s){
+  at(x,3,()=>{
+    rim(0,0,78,33,'#537996','#32455f');box(2,2,74,28,seasons[s].light);
+    box(2,18,74,12,'#bceff2');
+    for(const [x,y] of [[6,10],[52,6],[30,15]]){
+      box(x,y,13,2,PAPER);box(x+4,y-2,6,2,PAPER);
+    }
+    for(let i=0;i<9;i++){
+      const y=19+((i*7)%9);
+      box(2+i*8,y,8,30-y,'#72acc9');
+      box(4+i*8,y+1,2,2,'#eaffdc');box(8+i*8,y+1,1,2,'#c6e3e3');
+    }
+    canopy(10,27,s);canopy(61,28,s);
+    for(const start of [5,13,44,64]){
+      for(let j=0;j<25;j++)box(start+Math.floor((24-j)/3),j+3,3,'#fffde949');
+    }
+    for(const i of [1,25,50,74]){
+      box(i,1,3,30,'#466886');box(i,1,1,30,'#d4f4e3');
+    }
+    for(const y of [1,4]){
+      box(1,y,76,2,'#c4dedc');box(1,y+2,76,1,'#7296ac');
+    }
+    rim(-2,29,82,5,'#85acae','#43546d');box(0,30,78,1,'#e3f8dd');
+  });
+}
+function noticeBoard(x){
+  rim(x,5,58,29,'#a96a4e');rim(x+2,7,54,25,'#d79559','#ffd08a');
+  for(const i of [0,1,2,3]){
+    const px=x+6+i*12,py=10+((i*5)%7);
+    box(px+1,py+1,9,12,'#bc7450');box(px,py,9,12,[PAPER,'#ffdf65','#93e5cb','#ffbeb0'][i]);
+    box(px+4,py-1,2,2,'#ce4747');box(px+1,py+4,6,1,'#937987');box(px+1,py+7,4,1,'#937987');
+  }
+}
+function rack(x,y) {
+  at(x,y,()=>{
+    box(-1,2,30,49,'#51406078');
+    rim(0,0,28,50,'#7a4651');box(1,1,26,5,'#f6b975');
+    box(2,7,24,40,'#5c465b');
+    for(let j=0;j<3;j++){
+      const b=18+j*14;
+      for(let i=0;i<6;i++){
+        const h=7+(i*5+j*7)%4,c=['#6798c4','#e26c61','#ffd66c','#86d4af','#b588bf'][(i+j)%5];
+        box(3+i*4,b-h,3,h,c);box(3+i*4,b-4,3,1,'#ffe6bd');
+      }
+      box(1,b,26,3,'#d88e5c');box(2,b,24,1,'#ffce81');
+    }
+  });
+}
+function chair(x,y,shade){
+  at(x,y,()=>{
+    box(-8,-1,16,3,'#5b4b6766');
+    box(-5,-4,11,3,INK);box(-1,-7,3,5,INK);
+    rim(-8,-12,16,7,'#66789a');
+    rim(-9,-21,18,13,'#455577');box(-7,-20,14,9,shade);
+    box(-6,-19,12,1,'#b6d4d8');box(-6,-14,12,1,'#435774');
+  });
+}
+function workstation(x,y,i){
+  const shade=['#539bb3','#8b81ab','#60af9b','#d37b72','#8e90be','#539bb3'][i];
+  const bottom=y+48;
+  // Two desks sharing a strip of pinboard, with chairs tucked inside the footprint.
+  box(x+1,y+4,97,48,'#79546455');
+  box(x,y+3,96,44,'#917265');
+  rim(x,y+1,96,15,shade);
+  box(x+1,y+2,94,2,'#e0f0db');
+  for(const j of [0,1]){
+    const a=x+j*48;
+    chair(a+24,y+23,shade);
+    rim(a+3,y+6,8,6,j?'#ffc664':'#fff7c7','#795368');
+    box(a+5,y+8,4,1,'#af6258');
+    box(a+35,y+5,8,6,'#ffe68b');box(a+38,y+4,2,2,'#ed7459');
+    desk(a,bottom,48,i+j);
+  }
+  box(x+46,y+2,4,20,'#444561');box(x+47,y+3,2,18,'#c3dfe1');
+  if(i===0||i===4)plant(x+47,y+28,1);
+  if(i===3||i===2)books(x+41,y+25);
+  if(i===5)mug(x+45,y+24,'#f37b74');
+}
+function utility(x,y,left){
+  box(x+1,y+4,50,47,'#72547668');
+  cabinet(x,y+48,24);cabinet(x+24,y+48,24);
+  rim(x-1,y+4,50,20,'#89615f');box(x,y+5,48,16,'#ebb67c');
+  box(x,y+6,48,2,'#ffda9a');box(x,y+19,48,3,'#f8c686');
+  if(left){
+    printer(x+15,y+20);books(x+29,y+17);
+    box(x+30,y+4,9,5,PAPER);box(x+32,y+6,5,1,'#8ba7bf');
+  }else{
+    plant(x+35,y+16);
+    rim(x+2,y-3,19,23,'#475376');rim(x+3,y-2,17,7,'#c96b59');
+    box(x+5,y,6,2,GOLD);box(x+16,y,2,2,MINT);
+    box(x+5,y+6,13,11,INK);box(x+10,y+5,3,4,'#c5d5cf');
+    mug(x+8,y+16,'#f99362');mug(x+22,y+19,'#65bfba');
+  }
+}
+function background(map,m){
+  const s=climate(m),palette=seasons[s];
+  const canvas=document.createElement('canvas');
+  canvas.width=W;canvas.height=H;use(canvas);
+  box(0,0,W,H,'#3f415f');
+  box(3,1,W-6,H-4,'#7aa7ab');
+  box(3,4,W-6,37,'#a1d6ca');
+  for(let x=8;x<W;x+=16)box(x,5,1,34,'#8bc3be');
+  box(4,36,W-8,7,'#514960');box(4,36,W-8,2,'#68a6a6');
+  for(const x of [34,120,254,395,484])windowBay(x,s);
+  noticeBoard(344);noticeBoard(573);calendar(373,19,m);
+  // Clock and shift calendar.
+  rim(212,6,24,24,INK);rim(214,8,20,20,PAPER,'#805861');
+  box(223,10,2,9,INK);box(223,17,6,2,INK);box(222,16,3,3,'#de6557');
+  for(const x of [X-6,X+T*24])box(x,42,6,384,'#4a626e');
+  for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++){
+    const a=X+x*T,b=Y+y*T;
+    const edge=x===0||x===23||y===0||y===15;
+    const c=edge?[palette.edge,palette.edge]:palette.floor;
+    box(a,b,T,T,c[(x+y)%2]);box(a,b,24,1,'#80575828');box(a,b,1,24,'#80575822');
+    box(a+1,b+1,22,1,'#ffffff35');
+    if((x*11+y*7)%5===0){box(a+4,b+17,3,1,'#89645526');box(a+9,b+15,2,1,'#8964551a')}
+  }
+  // Sunlight is baked into the floor, never into the walking sprites.
+  for(const x of [50,141,263,404,494]){
+    for(let y=0;y<185;y++){
+      const a=x+Math.floor(y*.33);
+      box(a,42+y,49,1,'#fff9c030');box(a+54,42+y,13,1,'#fff9c033');
+    }
+  }
+  for(const x of [0,W-30]){
+    box(x,42,30,382,'#634e63');
+    for(let y=44;y<423;y+=24){box(x+1,y,28,22,'#a87361');box(x+2,y,26,2,'#d29c6a')}
+    for(const y of [47,98,276,327])rack(x+1,y);
+    for(const y of [180,234,411])plant(x+15,y,1);
+    cabinet(x+3,212);
+    cabinet(x+3,269);
+  }
+  for(const x of [19,246,476,637])plant(x,41,1);
+  for(const x of [62,132,268,568]){box(x,36,18,2,'#643f5344');plant(x+9,37)}
+  box(X,Y,576,5,'#554b7135');box(X,Y,576,2,'#4c496640');
+  box(X,Y,4,384,'#443e5726');
+  // Fabric runners indicate the main aisle and the team tables.
+  const runner=(x,y,w,h,c,edge)=>{
+    rim(x,y,w,h,c,edge);box(x+2,y+2,w-4,1,edge);box(x+2,y+h-3,w-4,1,edge);
+    for(let q=x+6;q<x+w-5;q+=6){
+      box(q,y+1,2,1,'#ffedd08a');box(q,y+h-2,2,1,'#ffedd08a');
+    }
+  };
+  runner(X+8*T,Y+7*T-3,192,54,palette.rug,palette.trim);
+  for(let i=0;i<8;i++){
+    const a=cx(i+8),b=cy(7)+12;
+    for(let j=-7;j<=7;j++){
+      box(a-7+Math.abs(j),b+j,1,1,'#fff2d049');box(a+7-Math.abs(j),b+j,1,1,'#fff2d049');
+    }
+  }
+  for(const [j,row] of [3,11].entries())for(const [i,col] of [3,10,17].entries()){
+    const x=X+col*T,y=Y+row*T;
+    runner(x-5,y-4,106,60,'#85aaa6','#62848d');
+    workstation(x,y,j*3+i);
+    if(i!==1)seasonalDesk(x+48,y+19,m,s);
+    if(i===1&&j===1)calendar(x+48,y+13,m);
+  }
+  utility(X+6*T,Y+7*T,true);
+  utility(X+16*T,Y+7*T,false);
+  for(const a of [X+2*T,X+8*T,X+15*T,X+21*T]){
+    for(const b of [Y+2*T,Y+13*T]){
+      // Floor tape makes the gaps between workstations easy to read.
+      box(a+6,b+10,12,2,'#ca936f66');box(a+10,b+6,3,10,'#ca936f66');
+    }
+  }
+  for(const x of [X,X+24*T-3])box(x,Y,3,384,'#242d4e21');
+  box(0,H-6,W,2,'#e7ae76');box(0,H-4,W,4,'#70455c');
+  return canvas;
+}
+function digits(value,x,y,c,scale=2){
+  const patterns=['75557','26227','71747','71717','55711','74717','74757','71111','75757','75717'];
+  const str=String(value);
+  for(let i=0;i<str.length;i++){
+    for(let b=0;b<5;b++)for(let a=0;a<3;a++){
+      if(patterns[str[i]][b]&(4>>a))box(x+(i*4+a)*scale,y+b*scale,scale,scale,c);
+    }
+  }
+}
+function bubble(x,y,n,danger,focus,left,t,compact){
+  const color=danger?'#ff594f':'#ffcf45';
+  at(x,y,()=>{
+    const w=n>9?24:18;
+    if(focus){box(-w/2-2,-3,w+4,23,MINT);box(-w/2-3,-1,w+6,19,MINT)}
+    box(-w/2,-1,w,20,INK);box(-w/2-1,1,w+2,16,INK);
+    box(-w/2+1,1,w-2,16,color);box(-w/2,2,w,14,color);
+    box(-w/2+2,1,w-4,1,'#fff9bb');
+    box(-4,18,8,2,INK);box(-2,20,4,2,INK);box(-2,17,4,2,color);
+    digits(n,n>9?-7:-3,4,danger?PAPER:INK);
+    box(-w/2+1,15,w-2,2,INK);box(-w/2+1,15,Math.ceil((w-2)*left),2,danger?'#ffce90':'#f17744');
+    if((Math.floor(t/320)%2)===1){
+      box(w/2+3,2,2,3,color);box(w/2+5,0,2,3,color);box(w/2+4,7,4,2,color);
+      box(-w/2-4,2,2,3,color);box(-w/2-6,0,2,3,color);
+    }
+  },compact?1.35:1.15);
+}
+function talk(x,y,text,lo,hi,top){
+  pen.font='900 11px "Malgun Gothic",sans-serif';
+  const w=Math.ceil(pen.measureText(text).width)+12;
+  if(y<top||x<lo+8||x>hi-8)return;
+  const left=clamp(x-Math.round(w/2),lo+2,hi-w-2);
+  const point=clamp(x-left-3,3,w-9);
+  at(left,y,()=>{
+    rim(0,0,w,19,PAPER);box(point,18,5,3,INK);box(point+1,18,3,2,PAPER);
+    pen.fillStyle=INK;pen.textBaseline='top';pen.fillText(text,6,4);
+  });
+}
+function incidentObject(px,py,e,t){
+  at(px,py,()=>{
+    box(-10,6,21,5,'#733e4a65');
+    for(const j of [-1,1])for(const i of [-1,1]){
+      const r=Math.floor(t/350)%2+12,c=e.severity===3?'#ff453e':'#fff5b1';
+      box(i*r+(i>0?-4:0),j*r,6,2,c);
+      box(i*r,j*r+(j>0?-4:0),2,6,c);
+    }
+    prop(e,t);
+    if(e.remainingMs<8000)for(let i=0;i<3;i++){
+      const phase=Math.floor((t/100+i*5)%14);
+      box((i-1)*10,-phase,2,2,i===0?'#ff5849':GOLD);
+    }
+  });
+}
+function officeRenderer(canvas){
+  let bg,camX=0,camY=0,dx=0,dy=0,stepAt=-1000,duration=119,previous,marks=[],effects=[];
+  let worldW=W,worldH=H;
+  let lastSize=0;
+  const shadow=(x,y)=>{box(x-10,y-3,20,4,'#3827444d');box(x-7,y-4,14,6,'#38274440')};
+  function reset(state){
+    if(!bg||bg.month!==state.month){bg=background(state.map,state.month);bg.month=state.month}
+    previous=state.player;dx=dy=0;stepAt=-1000;effects=[];marks=[];
+  }
+  function hit(x,y){
+    const rect=canvas.getBoundingClientRect();
+    const a=camX+(x-rect.left)*worldW/rect.width,b=camY+(y-rect.top)*worldH/rect.height;
+    const close=marks.filter(m=>Math.abs(m.x-a)<=18&&Math.abs(m.y-b)<=20)
+      .sort((m,n)=>Math.hypot(m.x-a,m.y-b)-Math.hypot(n.x-a,n.y-b))[0];
+    return close||{x:Math.floor((a-X)/T),y:Math.floor((b-Y)/T)};
+  }
+  function draw(state,{t,numbers,limits,selected,route,urgent,preview,reduced}){
+    const player=state.player;
+    const progress=reduced?1:clamp((t-stepAt)/duration,0,1);
+    if(reduced){t=550;effects=[]}
+    const x=cx(previous.x+(player.x-previous.x)*progress);
+    const y=cy(previous.y+(player.y-previous.y)*progress);
+    const small=canvas.clientWidth<530;
+    const scale=small&&!preview?Math.min(1.17,canvas.clientWidth/356):Math.max(canvas.clientWidth/W,canvas.clientHeight/H);
+    worldW=Math.min(W,Math.round(canvas.clientWidth/scale)||W);
+    worldH=Math.min(H,Math.round(canvas.clientHeight/scale)||H);
+    camX=Math.floor(clamp(x-worldW/2,0,W-worldW));camY=Math.floor(clamp(y-worldH/2,0,H-worldH));
+    if(lastSize!==worldW*1000+worldH){
+      canvas.width=worldW;canvas.height=worldH;lastSize=worldW*1000+worldH;
+    }
+    use(canvas);
+    pen.save();pen.translate(-camX,-camY);
+    pen.drawImage(bg,0,0);
+    const callFlash=state.incidents.some(e=>e.source==='upstream')&&Math.floor(t/420)%2;
+    // The red phone flashes when a report is due.
+    at(275,21,()=>{
+      rim(-8,-2,16,11,'#c5374d');rim(-11,-6,22,6,'#fa5b53');
+      box(-9,-5,15,1,'#ffbe87');box(-3,1,6,5,INK);
+      for(let i=-2;i<=2;i+=2)for(let j=2;j<=4;j+=2)box(i,j,1,1,PAPER);
+      if(callFlash)for(const side of [-1,1]){
+        box(13*side,-5,2,4,'#e33245');box(15*side,-8,2,3,'#e33245');
+      }
+    });
+    if(state.meters.infrastructure<=35){
+      rim(X+6*T+6,Y+7*T+6,16,12,'#bd4152');
+      box(X+6*T+13,Y+7*T+7,3,6,PAPER);box(X+6*T+13,Y+7*T+14,3,2,PAPER);
+    }
+    const proportion=state.elapsed/state.monthDurationMs;
+    const late=state.ax.overtime>=60||proportion>.78;
+    if(late){
+      pen.save();pen.globalAlpha=state.ax.overtime>=60?.38:Math.min(.37,(proportion-.78)*2);
+      box(0,0,W,H,'#1b235a');pen.restore();
+      for(const dx of [156,324,492])for(const dy of [Y+3*T+23,Y+11*T+23]){
+        box(dx-44,dy-9,88,32,'#ffd7722e');
+        box(dx-32,dy-6,15,11,'#aefaff66');box(dx+16,dy-6,15,11,'#aefaff66');
+      }
+    }
+    weather(state.month,climate(state.month),t,late);
+    const alarm=state.ax.securityRisk>=55||state.ax.discipline>0;
+    at(342,129,()=>bot(0,Math.round(Math.sin(t/340)),t,alarm),1.1);
+    at(X+16*T+32,Y+7*T+12,()=>laptop(0,0,t,alarm),.85);
+    if(alarm)badgeShield(201,240,true);
+    if(state.ax.automationDebt>35)books(330,335);
+    // The hands move toward six o'clock over a shift.
+    box(215,9,18,18,PAPER);
+    for(let h=0;h<12;h++){
+      const a=Math.PI*h/6;
+      box(224+7*Math.sin(a),18-7*Math.cos(a),1,1,NAVY);
+    }
+    for(const [length,speed] of [[5,.75],[7,9]]){
+      const a=2*Math.PI*(speed*proportion+(length===5?.75:0));
+      for(let i=0;i<=length;i++)box(224+i*Math.sin(a),18-i*Math.cos(a),1,2,INK);
+    }
+    box(223,17,3,3,'#ec635c');
+    // Unfinished work visibly piles up on the desks.
+    const piles=Math.ceil(state.meters.backlog/10);
+    for(let i=0;i<piles;i++){
+      const a=X+[3,17,10,3,17,10][i%6]*T+4+(i>5?74:0);
+      const b=Y+(i%6<3?3:11)*T;
+      for(let j=0;j<3;j++){
+        rim(a+(j%2)*2,b+21-j*3,13,6,PAPER,'#775565');
+        box(a+3+(j%2)*2,b+22-j*3,7,1,'#92acc4');
+      }
+    }
+    // The copier spits sheets, the break area's mug steams.
+    const cycle=Math.floor(t/140)%14;
+    box(X+6*T+10,Y+7*T+16,10,1+cycle%6,PAPER);
+    box(X+6*T+11,Y+7*T+17,6,1,'#6e859a');
+    for(let j=0;j<3;j++){
+      const phase=(cycle+j*5)%14;
+      box(X+16*T+25+Math.round(Math.sin(phase/2)),Y+7*T+9-phase,2,3,'#fff9e6d9');
+    }
+    let rx=player.x,ry=player.y;
+    for(const dir of route){
+      rx+=dir==='right'?1:dir==='left'?-1:0;
+      ry+=dir==='down'?1:dir==='up'?-1:0;
+      rim(cx(rx)-2,cy(ry)-2,5,5,MINT,'#326878');
+    }
+    for(const [i,p] of state.staff.entries()){
+      const a=cx(p.x),b=cy(p.y)+9,phase=t+i*1157;
+      const stressed=state.incidents.some(e=>e.detail.startsWith(p.name));
+      const jump=stressed&&phase%1750<200?3:0;
+      shadow(a,b);
+      at(a,b-27-jump,()=>person(i+1,{panic:stressed,turn:i%2?-1:1,blink:phase%2900<140}));
+      if(phase%7500<1950&&Math.abs(x-a)>40){
+        talk(a,b-53,stressed?['AI가 그랬어요!','원본이요?','접속 불가!','또 야근?!'][i]:(late?['불 꺼져요…','막차가…','커피 추가!','퇴근은요?']:['근거 확인!','실험 중!','권한 요청!','검수 중!'])[i],camX,camX+worldW,camY+1);
+      }
+    }
+    for(const e of state.incidents)incidentObject(cx(e.x),cy(e.y),e,t);
+    shadow(x,y+10);
+    if(progress<1){
+      for(let i=0;i<3;i++){
+        const r=Math.floor(progress*9)+i*3;
+        box(x-dx*(7+r)+dy*(i-1)*4,y+5-dy*r+dx*(i-1)*3,3,2,'#fffbcebb');
+      }
+    }
+    const walking=progress<1;
+    at(x,y-19+(walking&&progress>.5?-1:0),()=>person(0,{
+      turn:dx,back:dy<0&&walking,step:walking?(Math.floor(t/120)%2?1:-1):0,
+      panic:state.meters.stress>=75,blink:t%3600<115
+    }),1.12);
+    const occupied=state.incidents.some(e=>e.x===player.x&&e.y===player.y);
+    if(!occupied){
+      const j=Math.round(Math.sin(t/180));
+      at(x,y-30+j,()=>{
+        box(-7,0,14,3,INK);box(-5,3,10,2,INK);box(-3,5,6,2,INK);box(-1,7,2,2,INK);
+        box(-5,1,10,2,MINT);box(-3,3,6,2,MINT);box(-1,5,2,2,MINT);
+      });
+    }
+    marks=[];
+    for(const e of state.incidents){
+      const a=cx(e.x),b=cy(e.y),n=numbers.get(e.id);
+      let ax=clamp(a,camX+17,camX+worldW-17);
+      const ay=clamp(b-37+Math.round(Math.sin(t/195+n)*2),camY+6,camY+worldH-32);
+      const offscreen=ax!==a;
+      if(!offscreen&&Math.abs(ax-x)<17&&Math.abs(ay+11-y+6)<19)ax+=24;
+      if(offscreen){
+        const edgeX=ax;
+        for(let i=0;i<8&&marks.some(m=>Math.abs(m.x-ax)<25&&Math.abs(m.y-ay-11)<22);i++){
+          ax+=edgeX<a?-28:28;
+        }
+      }
+      const on=selected===e.id||Math.abs(player.x-e.x)+Math.abs(player.y-e.y)<=1;
+      bubble(ax,ay,n,urgent(e),on,Math.min(1,Math.min(state.monthDurationMs-state.elapsed,e.remainingMs)/(limits.get(e.id)||e.remainingMs)),t+500*n,small);
+      if(offscreen){
+        const edge=ax<a?1:-1;
+        for(let j=0;j<4;j++)box(ax+edge*(12+j),ay+9+j,1,8-j*2,INK);
+      }
+      marks.push({x:ax,y:ay+11,id:e.id},{x:a,y:b,id:e.id});
+    }
+    effects=effects.filter(f=>t-f.at<660);
+    for(const f of effects){
+      const dt=(t-f.at)/660;
+      for(let i=0;i<11;i++){
+        const angle=2*Math.PI*i/11;
+        const a=cx(f.p.x)+Math.cos(angle)*dt*41,b=cy(f.p.y)+Math.sin(angle)*dt*40-10+dt*dt*27;
+        if(i%3===0)shine(a,b,f.ok?PAPER:'#fa7f59');
+        else box(a,b,3,4,f.ok?[MINT,GOLD][i%2]:['#ff6b59','#734761'][i%2]);
+      }
+    }
+    pen.restore();
+  }
+  return {reset,draw,hit,
+    step(from,to,t,ms){previous=from;stepAt=t;duration=ms;dx=to.x-from.x;dy=to.y-from.y},
+    effect(p,ok,at){effects.push({p,ok,at})}
+  };
+}
+
+// Each mishap leaves its own animated prop at the actual incident tile.
+function prop(e,t){
+  const phase=Math.floor(t/150)%6;
+  const bob=Math.round(Math.sin(t/180));
+  if(/보안|개인정보|반출|권한|망분리|업무망|마스킹|실명란|점검단|징계|감사/.test(e.title)){badgeShield(0,0,true);return}
+  if(/민원|전화|회신|시범 창구|상담 종료|다른 사람의 답변|안내부터|읽어 주지/.test(e.title)){
+    rim(-9,-4,18,12,'#d53656');rim(-11,-8-bob,22,6,'#ff765b');rim(-4,-1,8,7,PAPER);
+    box(-2,1,4,3,NAVY);if(phase%2)shine(8,-12,GOLD);return;
+  }
+  const icon=
+    /계정|검색창|과잉 수집/.test(e.title)?'lock':
+    /녹음|시연 투어|회의 요약/.test(e.title)?'mic':
+    /접속 불가|멈춘 화면|유지보수|비상 알림/.test(e.title)?'freeze':
+    /양식|공문|복사 붙여넣기|매뉴얼/.test(e.title)?'print':
+    /파일|증빙|공개 설명서|안내문|그림 한 장|로그가/.test(e.title)?'file':
+    /휴가|교육장|야근|당직표|퇴근/.test(e.title)?'date':
+    /예산|퍼센트|백 점|학습량|절감 시간 수거반|만족도|의회 자료/.test(e.title)?'rows':
+    /챗봇|로봇|모델|프롬프트|환각|봇 작명|말투|발명하는 AI/.test(e.title)?'bot':
+    e.source==='upstream'?'stamp':'laptop';
+  switch(icon){
+    case 'bot':bot(0,bob,t,true);return;
+    case 'rows':
+      rim(-10,-8,21,16,'#267c78');box(-8,-6,17,12,'#daffe6');
+      for(let i=0;i<3;i++){
+        const h=3+(phase+3*i)%9;
+        box(-6+i*5,5-h,3,h,['#48b9a0','#ffbc42','#ef5a54'][i]);
+      }
+      box(-8,-5,4,1,'#438999');box(-9,8,19,2,INK);
+      rim(4,-11+bob,9,9,'#ed564c');box(8,-10+bob,1,4,PAPER);box(8,-5+bob,1,1,PAPER);return;
+    case 'mic':
+      rim(-4,-7,8,12,'#767596');box(-3,-4,6,1,INK);box(-3,-2,6,1,INK);
+      box(-1,4,2,5,INK);box(-5,8,10,2,INK);
+      for(const side of [-1,1])for(let j=0;j<1+phase%3;j++){
+        box((6+j*3)*side,-3-j,2,5+j*2,j%2===0?'#e94850':GOLD);
+      }
+      return;
+    case 'date':
+      rim(-10,-8,20,18,PAPER);box(-9,-7,18,5,'#e74c55');
+      for(const x of [-6,4])rim(x,-10,3,5,'#a9d5e2');
+      if(e.source==='upstream'){
+        box(-2,0,4,5,'#ee5745');box(-2,6,4,2,'#ee5745');
+      }else digits(30,-7,-1,'#675063',2);
+      if(phase%2)shine(8,-10,GOLD);
+      return;
+    case 'lock':
+      rim(-5,-10-bob,12,13,'#798aa8');box(-2,-7-bob,6,9,'#f2d3a4');
+      box(3,-4,5,6,'#f2d3a4');rim(-9,-2,19,13,GOLD);
+      box(-8,0,17,2,'#fff0a8');box(-2,2,5,4,INK);box(-1,6,3,3,INK);
+      box(1,4,1,1,PAPER);return;
+    case 'print':
+      printer(0,11);box(-5,6,10,phase+2,PAPER);box(-4,6,8,1,NAVY);
+      if(phase>2)box(-4,9,5,1,NAVY);return;
+    case 'stamp':
+      rim(-10,1,19,10,PAPER);box(-8,4,14,1,'#8dabcb');box(-8,6,7,1,'#8dabcb');
+      rim(1,4,5,5,'#ff8676','#c54847');
+      at(0,-(phase>2?4:0),()=>{
+        rim(-7,-2,15,6,'#bf384c');box(-6,2,13,1,'#ff8063');
+        rim(-3,-8,7,8,'#954151');rim(-4,-9,9,5,'#ed7259');
+        box(-2,-8,3,1,'#ffb375');
+      });
+      if(phase===0)shine(9,-4);return;
+    case 'freeze':
+      rim(-11,-9,22,16,'#6c86a7');rim(-9,-7,18,12,'#24426c');
+      box(-3,7,6,2,INK);box(-7,9,14,2,INK);
+      for(let k=-3;k<=3;k++){
+        box(k,-2+k,2,2,'#ff8974');box(k,-2-k,2,2,'#ff8974');
+      }
+      box(6,5,2,1,phase%2?GOLD:INK);
+      if(phase<3){box(10,-11-bob,3,2,GOLD);box(12,-13-bob,2,2,'#ff634f')}
+      return;
+    case 'file':
+      rim(-11,-4,22,14,'#ef8663');
+      for(let i=0;i<10;i++)box(-10+i,-4+Math.floor(i*.7),20-i*2,1,'#fff5ce');
+      documentSheet(-5,-9+bob);
+      rim(3,-2,9,10,'#e74c55');box(7,0,1,4,PAPER);box(7,5,1,1,PAPER);
+      return;
+    default:
+      laptop(0,0,t,phase%2===1);
+  }
+}
+
+return {logo,cover,portrait,officeRenderer};
+})();
+
+const $=s=>document.querySelector(s);
+const origins={upstream:'결재',team:'팀',infrastructure:'지원'};
+const citizen=e=>/시범 창구|무한 대기|상담 종료|민원|읽어 주지|다른 사람의 답변|안내문 쉬운 말/.test(e.title);
+const senderOf=e=>citizen(e)?'민원':origins[e.source];
+const pressure=()=>state.meters.upstreamPressure>=65;
+const scarce=()=>state.meters.infrastructure<=35;
+function conditions(){
+  const notices=[];
+  if(pressure())notices.push('새 마감 3초 단축');
+  if(scarce())notices.push('검토 +1초 · 분담 예산 +2');
+  return notices.join(' / ');
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const channel=$('#wire');
+const radio=[
+  ['lead','팀장','왜 AI를 붙였는데 일이 더 늘었죠?',0],
+  ['boss','본부장','예산은 그대로, AI 성과는 두 배로!',5],
+  ['staff','1년 차 방울','봇 셋을 만들고 회신을 깜빡했어요.',4],
+  ['tech','전산지원','테스트망 계정은 신청하셨나요?',6],
+  ['lead','팀장','AI가 줄인 5분, 검수로 30분 추가.',0],
+  ['staff','팀원','근거를 물었더니 사과문이 왔어요.',2],
+  ['boss','본부장','결재는 다음 주, 실적은 오늘까지!',5],
+  ['tech','전산지원','반출 승인 전에 원문부터 빼 주세요.',6],
+  ['staff','팀원','시연은 되는데 저장이 안 돼요!',3],
+  ['lead','팀장','자동 분류 오류를 수동으로 분류 중.',0],
+  ['staff','팀원','야근 신청도 자동화해 볼까요?',4],
+  ['boss','본부장','실제 줄어든 시간은 몇 분인가요?',5]
+];
+const openingLines=[
+  '현장에서 뭘 줄이고 싶은지부터 묻자.',
+  '신청한 권한과 받은 권한이 다르다!',
+  '망은 나뉘었는데 일정은 한 줄이다.',
+  '작게 실험하고, 실패 비용도 기록하자.',
+  '개인정보가 예시 파일에 왜 있죠?',
+  '답이 매끈할수록 원문부터 대조!',
+  '시범 운영 첫날, 전화기가 뜨겁다.',
+  '휴가자는 셋인데 점검표는 네 장.',
+  '교육은 끝, 질문은 이제 시작이다.',
+  '실적표에 검수 시간도 넣으셨나요?',
+  '감사 자료를 찾는 데 하루가 갔다.',
+  '마지막 결재까지, 효과는 근거로!'
+];
+let lastLine='',lastRadio=0;
+function updateWire(){
+  const preview=view==='start';
+  const secondsIn=preview?(animationTime-lastRadio)/1000:state.elapsed/1000;
+  const index=(Math.floor(secondsIn/(preview?4.5:8))+(state.day-1)*3)%radio.length;
+  let [role,sender,quote,face]=radio[index];
+  if(!preview){
+    if(secondsIn<4){
+      role='lead';sender=state.month+'월';quote=openingLines[state.month-1];face=0;
+      if(state.month===1&&prompt.offsetHeight===0)quote='번호를 눌러 이동하고 현장에서 대응!';
+    }
+    const urgentOne=state.incidents.reduce((a,b)=>!a||a.remainingMs>b.remainingMs?b:a,null);
+    const status=state.meters;
+    if(urgentOne&&Math.min(shiftMs-state.elapsed,urgentOne.remainingMs)<5500){
+      role='boss';sender='결재권자';face=5;
+      quote=numbers.get(urgentOne.id)+'번 마감 임박! 지금 보고해 주세요.';
+    }else if(state.ax.discipline>=2&&index%3===1){
+      role='lead';sender='감사';face=0;quote='점검 지적 후 '+state.disciplineLabel+'. 조치 내역을 남겨요.';
+    }else if(state.ax.overtime>=60&&index%3===2){
+      role='staff';sender='팀원';face=1;quote='AI 퇴근시키고 우리도 퇴근해요…';
+    }else if(scarce()&&index%3===1){
+      role='tech';sender='지원 창구';face=6;quote='장비 부족! 검토 +1초, 분담 예산 +2';
+    }else if(pressure()&&index%3===0){
+      role='boss';sender='결재권자';face=5;quote='보고 당깁니다. 새 업무 마감 3초 단축!';
+    }else if(index%3===1&&status.budget<24){
+      role='tech';sender='전산지원';face=6;quote='남은 예산 '+status.budget+'. 추가 지원은 어렵습니다.';
+    }else if(index%3===2&&status.stress>=75){
+      role='lead';sender='팀장';face=0;quote='잠깐, 숨부터. 분담할 예산이 있나?';
+    }
+  }
+  const line=sender+quote;
+  if(lastLine===line)return;
+  lastLine=line;channel.dataset.role=role;
+  channel.querySelector('b').textContent=sender;
+  channel.querySelector('span').textContent=quote;
+  portrait(channel.querySelector('canvas'),face,role==='staff'||role==='lead');
+  if(!reduced.matches)channel.querySelector('span').animate([{transform:'translateY(3px)',opacity:.4},{transform:'none',opacity:1}],{duration:180,easing:'steps(4)'});
+}
+function sourceOf(e){
+  if(e.source==='upstream')return ['결재권자',5];
+  if(e.source==='infrastructure')return ['지원 창구',6];
+  const idx=state.staff.findIndex(p=>e.detail.startsWith(p.name));
+  return idx<0?['팀장',0]:[(state.staff[idx].id==='bell'?'1년 차 ':'')+state.staff[idx].name,idx+1];
+}
+
+const game=$('#game'),panel=$('#panel'),office=$('#office'),prompt=$('#prompt'),action=$('#action');
+const side=document.createElement('div');
+side.className='side';
+side.append(...document.querySelectorAll('aside>section'));
+$('aside').append(side);
+const start=document.createElement('section');
+start.id='start';
+start.className='side';
+start.innerHTML=`
+  <div class="splash"><canvas id="cover" width="160" height="110" aria-hidden="true"></canvas></div>
+  <div class="intro">
+    <h2>AI로 진짜 일을 줄여라!</h2>
+    <p>팀장으로서 12개월간 AI 도입 효과를 검증하고 팀을 지켜 <b>연말 고과 A 이상</b>에 도전하세요.</p>
+  </div>
+  <div class="missionSteps"><span>수요 조사</span><i>›</i><span>검증</span><i>›</i><span>시범 운영</span><i>›</i><span>평가</span></div>
+  <div class="settings"><div class="label">난이도 <span id="modeHint"></span></div><div class="levels" role="group" aria-label="난이도"></div></div>
+  <div class="seed"><label for="seed" title="같은 난이도와 번호로 같은 캠페인을 다시 플레이합니다">사건 시드</label><input id="seed" inputmode="numeric" pattern="[0-9]*" maxlength="10" value="1"><button id="random">무작위</button></div>
+  <div class="startButtons"><button id="resume" hidden></button><button class="primary" id="begin">▶　1월 업무 시작</button></div>
+  <p class="disclaimer">가상 기관과 인물로 구성한 게임입니다.<br>실제 보안 절차나 인사평가 기준과 무관합니다.</p>`;
+$('aside').append(start);
+const modes={normal:'보통',hard:'어려움',nightmare:'악몽'};
+const meters={stress:['스트레스','#ff8b79'],trust:['신뢰','#68e7b4'],budget:['예산','#ffcf60'],backlog:['밀린 일','#b99aff'],upstreamPressure:['결재 압박','#ffae75'],infrastructure:['인프라 여력','#75ceff']};
+const thresholds={upstreamPressure:'65 이상이면 새 업무의 마감이 3초 짧아집니다.',infrastructure:'35 이하면 검토에 1초, 분담에 예산 2가 더 듭니다.'};
+const reviewFields={
+  performance:['업무 실적','#ffcf60'],integrity:['안전·윤리','#79dcff'],
+  teamGrowth:['팀 성장','#8de6b7'],serviceQuality:['민원 서비스','#b9a8ff'],wellbeing:['지속가능성','#ff9e80']
+};
+const axFields={
+  adoption:['도입률','#9ab9ff'],quality:['검증 품질','#62e6c4'],automationDebt:['자동화 부채','#ffae75']
+};
+const fieldSets={team:meters,ax:axFields,review:reviewFields};
+const pins=document.createElement('section');
+pins.className='pins';
+pins.innerHTML='<span>검증 성과 <b id="wins"></b></span><span>보안 위험 <b id="risk"></b></span><span>야근 부담 <b id="overtime"></b></span>';
+$('#status').prepend(pins);
+const compliance=document.createElement('button');
+compliance.className='compliance';compliance.id='discipline';
+compliance.onclick=()=>reviewPanel();
+const watchList=document.createElement('div');
+watchList.id='watchList';
+$('#dispatch').before(watchList);
+const ratingGuide=document.createElement('button');
+ratingGuide.className='compliance';
+ratingGuide.textContent='근거 보기 ›';ratingGuide.onclick=()=>reviewPanel();
+for(const [tab,fields] of Object.entries(fieldSets))for(const [key,[label,c]] of Object.entries(fields)){
+  const m=document.createElement('div');
+  m.style.setProperty('--tone',c);m.id=key;
+  if(thresholds[key])m.title=thresholds[key];
+  m.innerHTML=`<div class="m-label">${label}<b></b></div><div class="track"><span class="fill"></span></div>`;
+  $('#'+tab).append(m);
+}
+$('#ax').append(compliance);$('#review').append(ratingGuide);
+function selectTab(name){
+  for(const btn of document.querySelectorAll('[data-tab]')){
+    const show=btn.dataset.tab===name;
+    btn.setAttribute('aria-pressed',String(show));$('#'+btn.dataset.tab).hidden=!show;
+  }
+}
+for(const btn of document.querySelectorAll('[data-tab]')){
+  btn.onclick=()=>{selectTab(btn.dataset.tab);office.focus({preventScroll:true})};
+}
+function dangerFor(key,value){
+  if(key==='upstreamPressure')return pressure();
+  if(key==='infrastructure')return scarce();
+  if(['stress','backlog'].includes(key))return value>=80;
+  if(['trust','budget'].includes(key))return value<=20;
+  return key==='automationDebt'&&value>=60;
+}
+let pinnedState='';
+function refreshStatus(){
+  const ax=state.ax,review=state.annualReview;
+  const key=JSON.stringify([ax,state.meters,review.score,review.grade,state.month,state.stats.resolved,state.stats.failed]);
+  if(pinnedState===key)return;
+  pinnedState=key;
+  for(const [selector,text,risky] of [['#wins',ax.verifiedWins+'건',false],['#risk',ax.securityRisk,ax.securityRisk>=50],['#overtime',ax.overtime,ax.overtime>=60]]){
+    putText($(selector),text);$(selector).parentNode.classList.toggle('alert',risky);
+  }
+  putText(compliance,ax.discipline?state.disciplineLabel+' ›':'징계 위험 없음 ›');
+  compliance.classList.toggle('alert',ax.discipline>0);
+  for(const [name,fields] of Object.entries(fieldSets)){
+    const values=name==='team'?state.meters:name==='ax'?ax:review;
+    for(const k of Object.keys(fields)){
+      const value=values[k],el=$('#'+k);
+      if(el.dataset.value===String(value))continue;
+      el.dataset.value=value;putText(el.querySelector('b'),value+(k==='adoption'?'%':''));
+      el.querySelector('.fill').style.width=value+'%';
+      el.classList.toggle('atRisk',dangerFor(k,value));
+    }
+  }
+  const warnings=Object.keys(meters).filter(k=>dangerFor(k,state.meters[k]));
+  $('[data-tab=team]').classList.toggle('alert',warnings.length>0);
+  $('[data-tab=ax]').classList.toggle('alert',ax.discipline>0);
+  const line=warnings.map(k=>meters[k][0]+' '+state.meters[k]);
+  if(ax.discipline)line.unshift(state.disciplineLabel);
+  watchList.hidden=!line.length;putText(watchList,line.slice(0,3).join(' · '));
+}
+const monthRail=$('#timeline');
+const seasons=['겨울','겨울','봄','봄','봄','여름','여름','여름','가을','가을','가을','겨울'];
+const stageNames=['현장 수요와 권한','개념검증과 품질','시범 운영과 교육','감사와 연말 평가'];
+function yearHeader(){
+  const m=state.month;
+  const previous=state.monthHistory;
+  const theme=['winter','winter','spring','spring','spring','summer','summer','summer','fall','fall','fall','winter'][m-1];
+  game.dataset.season=theme;
+  monthRail.replaceChildren();
+  for(let q=0;q<4;q++){
+    const quarter=document.createElement('span');
+    quarter.className='quarter'+(q===state.season-1?' current':'');
+    quarter.innerHTML='<strong>'+(q+1)+'분기</strong>';
+    for(let i=q*3+1;i<=q*3+3;i++){
+      const id=document.createElement('span');
+      id.className=i===m?'month now':i<m?'month done':'month';
+      id.textContent=i;
+      if(previous[i-1])id.title=i+'월 · '+previous[i-1].annualReview.grade+' / '+previous[i-1].annualReview.score+'점';
+      quarter.append(id);
+    }
+    monthRail.append(quarter);
+  }
+  putText($('#shift'),m+'월');putText($('#theme'),m===8?'가상 보안점검단':state.monthTitle);
+  putText($('#level'),seasons[m-1]+' · '+modes[state.difficulty]);
+  $('#agenda').title=state.season+'분기 · '+state.stage+' · 달력 보기 (C)';
+}
+$('#timeline').onclick=()=>agendaPanel();
+$('#agenda').onclick=()=>agendaPanel();
+$('#grade').onclick=()=>reviewPanel();
+logo($('#logo'));
+const scene=officeRenderer(office);
+let shiftMs=40000;
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyA:'left',KeyS:'down',KeyD:'right'};
+const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+const seconds=ms=>Math.max(0,Math.ceil(ms/1000));
+const clock=ms=>[Math.floor(seconds(ms)/60),seconds(ms)%60].map(n=>String(n).padStart(2,'0')).join(':');
+const STEP=119;
+let state, mode='hard', view='start', menu='', route=[], selected=null;
+let held=[],buffered='',nextStep=0,animationTime=0,prevTime=0,toastUntil=0,pausedFrom='',choiceTarget=null;
+const tickets=new Map(), numbers=new Map(), limits=new Map();
+// Only this tab can resume a shift. No personal input or network storage.
+const saveKey='public-ax:annual:DD9B2A16193D';
+let pendingRun=null;
+try{
+  const run=JSON.parse(sessionStorage.getItem(saveKey));
+  if(run?.phase==='playing'&&run?.ax&&run?.annualReview&&run.monthDurationMs===40000&&
+    run?.month>=1&&run.month<=12&&run?.map?.width===24&&run?.player&&
+    Array.isArray(run.incidents)&&Array.isArray(run.monthHistory)&&Array.isArray(run.queue)&&
+    typeof run.seed==='number'&&Object.hasOwn(modes,run.difficulty)){
+    pendingRun=run;
+    $('#resume').hidden=false;
+    $('#resume').textContent=run.month+'월 이어하기';
+  }
+}catch{}
+function checkpoint(){
+  if(!state||view!=='playing')return;
+  try{
+    if(state.phase==='playing')sessionStorage.setItem(saveKey,JSON.stringify(state));
+    else if(state.phase==='dayEnd')sessionStorage.setItem(saveKey,JSON.stringify(advanceDay(state)));
+    else sessionStorage.removeItem(saveKey);
+  }catch{}
+}
+$('#resume').onclick=()=>{
+  if(!pendingRun)return;
+  mode=pendingRun.difficulty;
+  setGame(pendingRun,false);
+};
+window.addEventListener('pagehide',checkpoint);
+let displayedLog, promptKey='';
+const active=()=>view==='playing'&&!panel.open&&state.phase==='playing';
+const lookup=id=>state.incidents.find(e=>e.id===id);
+const local=()=>state.incidents.filter(e=>dist(e,state.player)<=1)
+  .sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)||a.remainingMs-b.remainingMs)[0];
+
+function clearMovement(cancelPath=true){
+  held=[];buffered='';
+  document.querySelectorAll('.pressed').forEach(x=>x.classList.remove('pressed'));
+  if(cancelPath){route=[];selected=null}
+}
+function dismiss(){
+  if(panel.open)panel.close();delete panel.dataset.result;
+  menu='';prevTime=performance.now();
+  if(view==='playing')office.focus({preventScroll:true});
+}
+function message(text,bad=false,timeout=2400){
+  const el=$('#toast');
+  el.textContent=text;
+  el.classList.toggle('bad',bad);el.hidden=false;
+  toastUntil=animationTime+timeout;
+}
+function setGame(next,preview){
+  clearMovement();
+  numbers.clear();limits.clear();tickets.clear();$('#list').replaceChildren();
+  promptKey='';prompt.dataset.live='';prompt.classList.remove('ready');nextStep=0;
+  selected=null;choiceTarget=null;
+  state=next;view=preview?'start':'playing';dismiss();
+  lastRadio=animationTime;lastLine='';pinnedState='';
+  shiftMs=state.monthDurationMs;
+  yearHeader();
+  if(!preview){
+    pendingRun=null;$('#resume').hidden=true;checkpoint();selectTab('ax');
+  }
+  game.classList.toggle('start',preview);
+  $('#modeHint').textContent={normal:'첫 도입에 추천',hard:'결재와 현장을 동시에',nightmare:'예산은 빠듯, 마감은 코앞'}[mode];
+  start.hidden=!preview;side.hidden=preview;
+  $('#pause').disabled=preview;
+  $('#toast').hidden=true;
+  $('#seed').value=state.seed;
+  $('#seedTag').textContent='사건 시드 #'+state.seed;
+  for(const btn of $('.levels').children)btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
+  scene.reset(state);
+  hud();
+}
+function readSeed(){const input=$('#seed').value.replace(/\D/g,'');return input?Math.min(4294967295,Number(input)):1}
+function preview(){setGame(createGame(readSeed(),mode),true)}
+function begin(){
+  if(pendingRun){
+    const body=openPanel('replace','새해를 시작할까요?');
+    para(body,'새로 시작하면 이 탭에 남아 있는 '+pendingRun.month+'월 진행 기록이 사라집니다.');
+    button(body,'기존 기록 이어하기',$('#resume').onclick,'primary');
+    button(body,'새로 시작',()=>setGame(createGame(readSeed(),mode),false));
+    showPanel();return;
+  }
+  setGame(createGame(readSeed(),mode),false);
+}
+function retry(){setGame(createGame(state.seed,state.difficulty),false)}
+for(const [value,title] of Object.entries(modes)){
+  const btn=document.createElement('button');
+  btn.textContent=title;btn.dataset.mode=value;
+  btn.onclick=()=>{mode=value;preview()};
+  $('.levels').append(btn);
+}
+$('#random').onclick=()=>{
+  $('#seed').value=1+Math.floor(Math.random()*999999);
+  preview();
+};
+$('#seed').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
+$('#seed').onchange=preview;
+$('#begin').onclick=begin;
+function putText(el,text){
+  if(el.textContent!==String(text))el.textContent=text;
+}
+function hud(){
+  putText($('#grade span'),state.annualReview.final?'확정':'전망');
+  putText($('#grade strong'),state.annualReview.grade);
+  putText($('#grade b'),state.annualReview.score+'점');
+  $('#grade').classList.toggle('good',['S','A'].includes(state.annualReview.grade));
+  $('#grade').setAttribute('aria-label','고과 전망 '+state.annualReview.grade+' '+state.annualReview.score+'점 · 세부 보기');
+  $('#shiftBar').style.transform='scaleX('+Math.max(0,1-state.elapsed/shiftMs)+')';
+
+  putText($('#score'),state.stats.resolved);
+  putText($('#timer'),clock(shiftMs-state.elapsed));
+  $('#timer').classList.toggle('danger',state.elapsed>=shiftMs-7000);
+  const activeIDs=new Set(state.incidents.map(e=>e.id));
+  for(const [id,btn] of tickets){
+    if(!activeIDs.has(id)){btn.remove();tickets.delete(id);limits.delete(id);numbers.delete(id)}
+  }
+  const nextNumber=()=>{
+    const used=new Set(numbers.values());
+    let n=1;while(used.has(n))n++;return n;
+  };
+  for(const e of state.incidents){
+    if(!numbers.has(e.id)){
+      numbers.set(e.id,nextNumber());
+      limits.set(e.id,e.remainingMs);
+    }
+  }
+  if(view==='start'){
+    prompt.innerHTML='<span><b class="marker">▼ 내가 팀장</b>　번호를 눌러 이동한 뒤 현장에서 대응!</span>';
+    return;
+  }
+  refreshStatus();
+  putText($('#count'),state.incidents.length);
+  putText($('#listHelp'),state.incidents.length>3&&matchMedia('(max-width:900px),(pointer:coarse)').matches?'옆으로 밀기 →':state.incidents.length?'눌러서 이동':'잠시 숨 고르기');
+  if(state.incidents.length)$('#list .empty')?.remove();
+  else if(!$('#list .empty'))$('#list').innerHTML='<div class="empty">'+(state.queue.length?'조용하다… 너무 조용한데?':'이번 달 호출 끝! 마감해서 결과를 확인하세요.')+'</div>';
+  for(const e of state.incidents){
+    let btn=tickets.get(e.id);
+    if(!btn){
+      btn=document.createElement('button');btn.className='ticket';
+      btn.innerHTML='<em></em><b class="origin"></b><span></span><time></time><i></i>';
+      btn.dataset.source=e.source;
+      btn.querySelector('.origin').textContent=senderOf(e);
+      if(citizen(e))btn.classList.add('citizen');
+      btn.querySelector('em').textContent=numbers.get(e.id);
+      btn.querySelector('span').textContent=e.title;
+      btn.title=e.title+' · 현장으로 이동';
+      btn.setAttribute('aria-label',numbers.get(e.id)+'번 '+e.title+' 현장으로 이동');
+      const id=e.id;
+      btn.onclick=()=>visit(id);
+      tickets.set(id,btn);$('#list').append(btn);
+    }
+    btn.classList.toggle('active',e.id===selected||dist(e,state.player)<=1);
+    btn.classList.toggle('urgent',urgent(e));
+    btn.classList.toggle('critical',Math.min(e.remainingMs,shiftMs-state.elapsed)<=5500);
+    putText(btn.querySelector('time'),seconds(Math.min(e.remainingMs,shiftMs-state.elapsed))+'초');
+    btn.querySelector('i').style.width=Math.ceil(e.remainingMs/limits.get(e.id)*100)+'%';
+  }
+  if(displayedLog!==state.log.at(-1)){
+    displayedLog=state.log.at(-1);
+    $('#log').replaceChildren(...state.log.slice(-3).reverse().map(l=>{
+      const p=document.createElement('p');p.textContent=l.text;p.title=l.text;return p;
+    }));
+  }
+  const near=local(), going=lookup(selected);
+  const key=near?'near'+near.id:going?'go'+going.id:state.incidents.length?'walk':state.queue.length?'skip':'close';
+  if(key!==promptKey||!prompt.dataset.live){
+    promptKey=key;prompt.dataset.live='1';
+    const tap=matchMedia('(max-width:900px),(pointer:coarse)').matches;
+    const ready=!!near||!state.incidents.length;
+    prompt.classList.toggle('ready',ready);action.classList.toggle('ready',ready);
+    action.textContent=key==='close'?'마감':key==='skip'?'다음':'대응';
+    const text=near?`▶ ${near.title} · ${tap?'대응':'Space'}`:
+      going?'이동 중 · '+going.title:
+      key==='close'?`▶ ${tap?'마감':'Space'} · ${state.month}월 업무 마치기`:
+      key==='skip'?`▶ ${tap?'다음':'Space'} · 다음 사고까지 시간 넘기기`:
+      tap?'번호를 눌러 이동 · 현장에 도착하면 대응':'방향키로 이동 · 사고 옆에서 Space로 대응';
+    prompt.textContent=text;
+  }
+}
+function urgent(e){return Math.min(e.remainingMs,shiftMs-state.elapsed)<=8000||e.severity===3}
+
+// Shortest legal path through the engine's tile map. The engine validates every step.
+function pathTo(target,range){
+  const {width,height,blocked}=state.map;
+  const visited=new Set(blocked.map(([x,y])=>y*width+x));
+  const queue=[{...state.player,steps:[]}];
+  visited.add(state.player.y*width+state.player.x);
+  for(let i=0;i<queue.length;i++){
+    const cur=queue[i];
+    if(dist(cur,target)<=range)return cur.steps;
+    for(const [dir,[dx,dy]] of Object.entries(dirs)){
+      const x=cur.x+dx,y=cur.y+dy,k=y*width+x;
+      if(x<0||x>=width||y<0||y>=height||visited.has(k))continue;
+      visited.add(k);queue.push({x,y,steps:cur.steps.concat(dir)});
+    }
+  }
+  return null;
+}
+function visit(id){
+  if(!active())return;
+  const e=lookup(id);
+  if(!e)return;
+  clearMovement();selected=id;
+  if(dist(e,state.player)<=1){decide(e);return}
+  route=pathTo(e,1)||[];
+  if(!route.length){selected=null;message('통로가 막혔어요.',true)}
+  nextStep=animationTime;hud();
+  office.focus({preventScroll:true});
+}
+office.addEventListener('pointerdown',event=>{
+  if(panel.open)return;
+  const p=scene.hit(event.clientX,event.clientY);
+  if(view==='start'&&p.id!=null){
+    event.preventDefault();begin();
+  }
+  if(!active())return;
+  event.preventDefault();office.focus({preventScroll:true});
+  if(p.id!=null){visit(p.id);return}
+  clearMovement();
+  const path=pathTo(p,0);
+  if(!path){message('책상은 못 넘어요! 빈 바닥을 눌러 주세요.',true,1300);return}
+  route=path;nextStep=animationTime;
+});
+function walk(dir){
+  const [dx,dy]=dirs[dir],from=state.player;
+  state=move(state,dx,dy);
+  nextStep=animationTime+STEP;
+  if(dist(state.player,from)>0)scene.step(from,state.player,animationTime,STEP);
+  else route=[];
+  hud();
+}
+function press(dir,source){
+  if(!active()||held.some(h=>h.source===source))return;
+  route=[];selected=null;
+  held.push({dir,source});
+  if(animationTime>=nextStep){buffered='';walk(dir)}else buffered=dir;
+}
+function release(source){held=held.filter(h=>h.source!==source)}
+document.querySelectorAll('[data-dir]').forEach(btn=>{
+  btn.onpointerdown=e=>{
+    e.preventDefault();
+    if(!active())return;
+    btn.setPointerCapture(e.pointerId);
+    btn.classList.add('pressed');press(btn.dataset.dir,e.pointerId);
+  };
+  btn.onlostpointercapture=e=>{release(e.pointerId);btn.classList.remove('pressed')};
+});
+action.onclick=interact;
+prompt.onclick=()=>{if(prompt.classList.contains('ready'))interact()};
+function interact(){
+  if(!active())return;
+  const e=local();
+  if(e){decide(e);return}
+  if(!state.incidents.length){
+    clearMovement();
+    let next=state;
+    for(let i=0;i<=Math.ceil(shiftMs/250)&&next.phase==='playing'&&!next.incidents.length;i++)next=tick(next,250);
+    update(next);return;
+  }
+  message('사고 지점 바로 옆에서 대응하세요!',true,1500);
+}
+function update(next,handled,decision){
+  const prev=state;state=next;
+  const failures=next.stats.failed-prev.stats.failed;
+  if(handled||failures||next.phase!=='playing')checkpoint();
+  const oldIDs=new Set(prev.incidents.map(e=>e.id));
+  const fresh=next.incidents.find(e=>!oldIDs.has(e.id));
+  if(selected!=null&&!lookup(selected))clearMovement();
+  if(fresh||failures)hud();
+  const changed=next.day===prev.day&&((next.meters.upstreamPressure>=65)!==(prev.meters.upstreamPressure>=65)||(next.meters.infrastructure<=35)!==(prev.meters.infrastructure<=35));
+  if(failures){
+    const missed=prev.incidents.find(e=>e.id!==handled?.id&&!lookup(e.id));
+    message('시간 초과! '+(missed?.title||failures+'건')+(handled?' · '+handled.title+' 처리':''),true);
+    scene.effect(missed||state.player,false,animationTime);
+  }else if(changed&&conditions()){
+    message('근무 조건 변경 · '+conditions(),true,3000);
+    if(handled)scene.effect(handled,true,animationTime);
+  }else if(handled){
+    const report=state.log.slice().reverse().find(l=>!prev.log.includes(l)&&l.text.startsWith(handled.title));
+    message(decision?.outcome||report?.text||'처리 완료! '+handled.title,false,3000);
+    scene.effect(handled,true,animationTime);
+  }else if(fresh){
+    message(senderOf(fresh)+' 호출 · '+fresh.title,true,1700);
+  }
+  if(next.phase!=='playing'){$('#toast').hidden=true;hud();result(decision?.outcome)}
+}
+function openPanel(kind,title,closable=true){
+  clearMovement();menu=kind;
+  panel.dataset.type=kind;
+  panel.innerHTML='<div class="dialogHeader"><div><small class="gameTitle"></small><h2 id="panelTitle"></h2></div></div><div class="dialogBody"></div>';
+  panel.querySelector('.gameTitle').textContent=document.title;
+  $('#panelTitle').textContent=title;
+  if(closable){
+    const close=document.createElement('button');close.className='close';
+    close.setAttribute('aria-label','닫기');close.textContent='×';close.onclick=back;
+    $('.dialogHeader').append(close);
+  }
+  return $('.dialogBody');
+}
+function showPanel(){
+  if(!panel.open)panel.showModal();
+  panel.scrollTop=0;
+  (panel.querySelector('.primary')||panel.querySelector('.close'))?.focus({preventScroll:true});
+}
+function speech(body,text,n=0,panic=true){
+  const wrap=document.createElement('div');
+  wrap.className='speech';
+  wrap.innerHTML='<canvas width="32" height="32"></canvas><p></p>';
+  portrait(wrap.querySelector('canvas'),n,panic);
+  wrap.querySelector('p').textContent=text;body.append(wrap);
+}
+function button(parent,label,click,cls='minor'){
+  const btn=document.createElement('button');btn.className=cls;
+  btn.textContent=label;btn.onclick=click;parent.append(btn);return btn;
+}
+function para(parent,label,cls='muted'){
+  const p=document.createElement('p');p.className=cls;
+  p.textContent=label;parent.append(p);return p;
+}
+function decide(e){
+  if(!active()||dist(state.player,e)>1)return;
+  hud();choiceTarget=e;checkpoint();
+  const body=openPanel('choice',e.title);
+  const [speaker,face]=sourceOf(e);
+  speech(body,e.detail,face,face<5);
+  panel.querySelector('.gameTitle').textContent=numbers.get(e.id)+'번 '+(citizen(e)?'민원':'호출')+'  /  '+speaker+'  /  '+seconds(Math.min(e.remainingMs,shiftMs-state.elapsed))+'초 남음';
+  const fictional=/보안점검단/.test(e.title);
+  if(fictional)para(body,'가상 점검단은 지적만 합니다. 징계는 기관 내부 인사위에서 결정합니다.','inspection');
+  const lens=block(body,'lenses');
+  const teamLens=button(lens,'팀 자원',()=>selectLens(false),'lens');
+  const axLens=button(lens,'AX 영향',()=>selectLens(true),'lens');
+  block(lens,'','span','선택 중 일시정지');
+  const snapshot=block(body,'readout');
+  const impactFields={
+    adoption:['도입률','#9ab9ff'], quality:['검증 품질','#62e6c4'],verifiedWins:['성과','#62e6c4'],
+    securityRisk:['보안 위험','#ff9473'],overtime:['야근','#ffbf68'],automationDebt:['부채','#ffae75']
+  };
+  function selectLens(axMode){
+    teamLens.setAttribute('aria-pressed',String(!axMode));axLens.setAttribute('aria-pressed',String(axMode));
+    snapshot.replaceChildren();
+    const values=axMode?state.ax:state.meters,fields=axMode?impactFields:meters;
+    for(const [key,[label,color]] of Object.entries(fields)){
+      const cell=block(snapshot,'','span',label+' '+values[key]);cell.style.color=color;
+    }
+    for(const [i,btn] of body.querySelectorAll('.choice').entries()){
+      const c=e.choices[i],detail=btn.querySelector('small');
+      detail.replaceChildren();
+      const parts=axMode?[c.costMs/1000+'초',...Object.entries(fields).filter(([key])=>c.axChanges[key]).map(([key,[label]])=>label+signed(c.axChanges[key]))]:c.description.split(' · ');
+      for(const part of parts){
+        const chunk=block(detail,'','span',part);
+        if(/^(압박|여력|검증|성과)/.test(part))chunk.className='factor';
+        if(/^(보안 위험|야근|부채)\+/.test(part))chunk.className='negative';
+      }
+    }
+  }
+  if(conditions())para(body,'적용 중 · '+conditions(),'muted choiceHint flagged');
+  for(const [i,c] of e.choices.entries()){
+    const b=button(body,'',()=>choose(i),'choice');
+    b.innerHTML='<span class="badge"></span><strong></strong><small></small>';
+    b.querySelector('span').textContent=i+1;
+    b.querySelector('strong').textContent=c.label;
+    if(c.reviewHint){
+      const hint=block(b,'reviewHint','small',(c.shortcut?'검증 주의 · ':'')+c.reviewHint);
+      if(c.shortcut)hint.classList.add('shortcut');
+    }
+    const miss=state.incidents.filter(o=>o.id!==e.id&&Math.min(o.remainingMs,shiftMs-state.elapsed)<=c.costMs);
+    const fatal=['stress','trust','budget','backlog'].some(k=>{
+      const v=state.meters[k]+(c.changes?.[k]||0);
+      return k==='stress'||k==='backlog'?v>=100:v<=0;
+    });
+    if(miss.length||fatal){
+      const warning=document.createElement('small');warning.className='warning';
+      warning.textContent=fatal?'위험! 바로 게임 오버':'주의! '+miss.map(o=>numbers.get(o.id)+'번').join(', ')+' 마감 초과';
+      b.append(warning);
+    }
+  }
+  selectLens(false);showPanel();
+}
+function choose(i){
+  const e=choiceTarget,c=e?.choices[i];
+  if(menu!=='choice'||!c||!lookup(e.id)||dist(state.player,e)>1)return;
+  dismiss();choiceTarget=null;
+  update(resolve(state,e.id,c.id),e,c);hud();
+}
+const plans=[
+  '현장 수요 조사','업무망의 벽','권한과 책임',
+  '개념검증 첫날','데이터 다이어트','검증 성적표',
+  '시범 창구 개장','가상 보안점검단','교육과 본업',
+  '진짜 절감액','감사와 소명','연말 인사고과'
+];
+const gradePolicy='게임 속 가상 고과입니다. A는 80점, S는 90점부터이며 균형과 검증 요건도 충족해야 합니다.';
+const disciplineNames=['없음','기관 시정 요구','내부 인사위 회부','내부 인사위 징계 결정'];
+const signed=v=>v>0?'+'+v:String(v);
+let reportBack='',calendarBack='',lastOutcome='';
+function block(parent,cls,tag='div',text=''){
+  const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+}
+function summary(parent,review,caption){
+  const grade=block(parent,'gradeStrip');
+  grade.dataset.grade=review.grade;
+  block(grade,'gradeStamp','strong',review.grade);
+  const info=block(grade,'summaryInfo');
+  block(info,'','b',caption+' · '+review.score+'점');
+  block(info,'','p',review.notes[0]||'도입 효과와 팀의 지속가능성을 함께 확인하세요.');
+}
+function bars(parent,review,previous){
+  const wrap=block(parent,'axisBars');
+  for(const [k,[label,color]] of Object.entries(reviewFields)){
+    const row=block(wrap,'axisRow');
+    row.style.setProperty('--tone',color);
+    block(row,'','span',label);
+    block(block(row,'axisTrack'),'axisFill','span').style.width=review[k]+'%';
+    block(row,'','b',String(review[k]));
+    const diff=previous?review[k]-previous[k]:0;
+    block(row,diff<0?'negative':'positive','small',diff?signed(diff):'');
+  }
+}
+function facts(parent,ax){
+  const wrap=block(parent,'yearFacts');
+  const entries=[['도입률',ax.adoption+'%'],['검증 품질',ax.quality],['검증 성과',ax.verifiedWins+'건'],['보안 위험',ax.securityRisk],['야근 부담',ax.overtime],['자동화 부채',ax.automationDebt]];
+  for(const [name,value] of entries){
+    const fact=block(wrap,'fact');
+    block(fact,'','span',name);block(fact,'','b',String(value));
+  }
+  block(parent,'disciplineLine'+(ax.discipline?' flagged':''),'p','보안 점검 후속 · '+disciplineNames[ax.discipline]);
+}
+function historyChart(parent){
+  const chart=block(parent,'historyChart');
+  chart.setAttribute('aria-label','1월부터 12월까지 월말 점수');
+  for(let j=1;j<=12;j++){
+    const month=state.monthHistory.find(item=>item.month===j);
+    const col=block(chart,'historyMonth');
+    const score=month?.annualReview.score;
+    block(col,'','b',score==null?'–':String(score));
+    const track=block(col,'chartTrack');
+    const fill=block(track,'chartFill');
+    fill.style.height=(score||0)+'%';
+    fill.dataset.grade=month?.annualReview.grade||'';
+    block(col,'','span',String(j));
+    if(month)col.title=j+'월 '+month.monthTitle+' · '+score+'점';
+  }
+}
+function monthRows(parent,month){
+  const resolved=month.resolved,failed=month.failed;
+  const row=block(parent,'monthRows');
+  for(const [label,n] of [['처리',resolved],['시간 초과',failed],['분담',month.delegated]]){
+    const item=block(row,'');block(item,'','span',label);block(item,'','b',n+'건');
+  }
+}
+function targetChecklist(body,r,ax){
+  const top=r.grade==='A'||r.grade==='S';
+  const details=block(body,'goals','details');
+  const rows=[
+    ['평균 점수',r.score,top?90:80],['다섯 항목 최저점',Math.min(...Object.keys(reviewFields).map(k=>r[k])),top?80:65],
+    ['도입률',ax.adoption,top?70:55],['검증 품질',ax.quality,top?80:65],['검증 성과',ax.verifiedWins,top?24:18],
+    ['보안 위험',ax.securityRisk,top?25:45,true],['자동화 부채',ax.automationDebt,top?25:45,true],
+    [top?'점검 후속 조치':'내부 인사위 회부',ax.discipline>=(top?1:2)?1:0,0,true]
+  ];
+  const checked=rows.map(([,n,goal,lower])=>lower?n<=goal:n>=goal);
+  block(details,'','summary',(top?'S':'A')+' 등급 조건 보기　'+checked.filter(Boolean).length+' / '+rows.length);
+  rows.forEach(([label,n,goal,lower],i)=>{
+    const line=block(details,'goal');
+    block(line,checked[i]?'positive':'flagged','b',checked[i]?'✓':'!');
+    block(line,'','span',label);
+    block(line,'','small',i===7?(top?(n?'조치 있음':'조치 없음'):(n?'회부됨':'회부 없음')):(n+' / '+goal+(lower?' 이하':' 이상')));
+  });
+}
+function inspectionNotice(body){
+  const level=state.ax.discipline;
+  if(!level)return;
+  const sanction=level===1?'기관에서 시정 자료를 요구했습니다.':level===2?'기관 내부 인사위에 회부돼 A 이상이 제한됩니다.':'기관 내부 인사위가 징계를 결정해 사업이 중단됐습니다.';
+  para(body,'가상 보안점검단이 증빙 미비를 지적했습니다. '+sanction,'inspection');
+}
+function reviewPanel(){
+  reportBack=menu;
+  const body=openPanel('review','연말 고과 전망');
+  const r=state.annualReview,ax=state.ax;
+  summary(body,r,state.month+'월 현재 전망');
+  bars(body,r,state.monthHistory.at(-1)?.annualReview);
+  facts(body,ax);inspectionNotice(body);targetChecklist(body,r,ax);
+  para(body,gradePolicy,'finePrint');
+  button(body,'돌아가기',back,'primary');
+  showPanel();
+}
+function agendaPanel(){
+  calendarBack=menu;
+  const body=openPanel('agenda','연간 달력 · 인수인계');
+  const grid=block(body,'agendaGrid');
+  const detail=block(body,'agendaDetail');
+  function select(m){
+    detail.replaceChildren();
+    for(const btn of grid.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(+btn.dataset.month===m));
+    const hist=state.monthHistory.find(item=>item.month===m);
+    const present=m===state.month;
+    const label=hist?.monthTitle||(present?state.monthTitle:plans[m-1]);
+    block(detail,'','h3',m+'월 · '+label);
+    if(!hist&&!present){
+      para(detail,'예정 업무 · '+openingLines[m-1]);return;
+    }
+    const source=hist||state;
+    if(present&&!hist)para(detail,state.briefing);
+    if(hist)monthRows(detail,hist);
+    const r=source.annualReview;
+    para(detail,(hist?'월말':'현재')+' '+(r.final?'확정':'전망')+' '+r.grade+' · '+r.score+'점　검증 성과 '+source.ax.verifiedWins+'건');
+    bars(detail,r,state.monthHistory.find(item=>item.month===m-1)?.annualReview);
+    para(detail,r.notes[0]||'다음 달 업무를 준비하세요.','hintBox');
+    if(hist&&hist.ax){
+      para(detail,'도입률 '+hist.ax.adoption+'% · 품질 '+hist.ax.quality+' · 보안 위험 '+hist.ax.securityRisk+' · 야근 '+hist.ax.overtime+' · 부채 '+hist.ax.automationDebt,'recap');
+      if(hist.ax.discipline)para(detail,'기관 조치 · '+disciplineNames[hist.ax.discipline],'inspection');
+    }
+    if(present){
+      const entries=block(detail,'handover');
+      for(const message of state.log.slice(-3).reverse())block(entries,'','p','› '+message.text);
+    }
+  }
+  for(let q=0;q<4;q++){
+    const row=block(grid,'agendaRow');
+    const label=block(row,'qTitle');
+    block(label,'','b',(q+1)+'분기');block(label,'','small',stageNames[q]);
+    for(let m=q*3+1;m<=q*3+3;m++){
+      const hist=state.monthHistory.find(item=>item.month===m);
+      const btn=button(row,'',()=>select(m),'dateCell');
+      btn.dataset.month=m;
+      if(m===state.month)btn.classList.add('present');
+      block(btn,'','strong',m+'월');
+      block(btn,'','small',hist?hist.annualReview.grade+' '+hist.annualReview.score:m===state.month?'진행 중':'예정');
+    }
+  }
+  select(state.month);
+  button(body,'돌아가기',back,'primary');showPanel();
+}
+function pause(){
+  if(!active())return;
+  checkpoint();
+  const body=openPanel('pause','잠깐, 숨 고르기');
+  speech(body,'“봇도 잠깐 멈췄어요. 커피 한 잔만요.”',0,false);
+  para(body,state.month+'월 · '+state.monthTitle+' / '+modes[state.difficulty]+' / 시드 #'+state.seed);
+  para(body,state.briefing,'hintBox');
+  para(body,'팀 숙련 · '+(state.trained?.join(', ')||'아직 없음')+'　함께 검토한 분야는 다음 분담에 도움이 됩니다.');
+  button(body,'▶　계속하기',dismiss,'primary');
+  const tools=block(body,'row');
+  button(tools,'업무 달력',agendaPanel);button(tools,'고과 전망',reviewPanel);button(tools,'도움말',help);
+  button(body,'1월부터 다시 도전',()=>confirmReset(false));
+  button(body,'시작 화면으로',()=>confirmReset(true));
+  showPanel();
+}
+function confirmReset(home){
+  const body=openPanel('reset','올해 기록을 지울까요?');
+  para(body,'현재 진행을 끝내면 1월부터 시작합니다. 같은 시드와 난이도로 같은 첫 사건을 다시 만날 수 있어요.');
+  button(body,'계속하기',dismiss,'primary');
+  button(body,home?'시작 화면으로':'1월부터 다시 도전',()=>{
+    if(home){try{sessionStorage.removeItem(saveKey)}catch{}preview()}
+    else retry();
+  });
+  showPanel();
+}
+function help(){
+  pausedFrom=menu;
+  const body=openPanel('help','AI 도입 첫해를 보내는 법');
+  body.innerHTML=`<div class="instructions">
+  <p class="hintBox">한 달은 40초입니다. 검수까지 포함해서 실제 일이 줄어든 사례를 쌓고, 12월 말 가상 고과 A 이상을 받으세요.</p>
+  <p><b>1. 현장으로 이동</b><br>▼가 팀장입니다. 지도나 호출 목록에서 번호를 누르면 걸어갑니다. 방향키·WASD·방향 패드로 직접 움직일 수도 있어요.</p>
+  <p><b>2. 현장에서 결정</b><br>같은 칸이나 상하좌우 한 칸에서 대응, Space 또는 사고 번호를 누르세요. 선택 중엔 정지합니다. 결정한 만큼 다른 마감도 다가옵니다. 호출이 없을 때는 다음 버튼이나 Space로 시간을 넘겨요.</p>
+  <p><b>3. 보고보다 검증</b><br>도입률만 높이면 오류를 고치는 일과 야근이 쌓여요. 원본 대조, 자료 반출 승인, 업무 시간 전후 비교로 효과를 검증하세요. 점검단은 지적만 하고 징계 여부는 가상 기관의 내부 인사위가 결정합니다.</p>
+  <p><b>4. 팀 보호</b><br>스트레스·밀린 일 100 또는 신뢰·예산 0이면 중단됩니다. 결재 압박 65 이상은 새 마감이 3초 짧아지고, 인프라 여력 35 이하는 검토 1초와 분담 예산 2가 더 듭니다.</p>
+  <p><b>5. 검토와 분담</b><br>직접 검토한 분야는 다음에 더 적은 예산으로 분담할 수 있어요. 한 달 안에 같은 방식으로 세 번 연속 검토하거나 분담하면 한쪽에 일이 몰립니다. 민감한 자료는 분담 뒤에도 팀장의 확인이 필요해요.</p>
+  <p><b>6. 인수인계</b><br>월 표시나 C로 달력을, 등급이나 R로 전망을 여세요. Esc로 잠시 멈춥니다. 브라우저가 허용하면 같은 탭에서 새로고침 후 이어갈 수 있어요.</p>
+  <p class="finePrint">${gradePolicy}</p></div>`;
+  button(body,'알겠어요',back,'primary');showPanel();
+}
+function back(){
+  if(menu==='result')return;
+  const restore=menu==='help'?pausedFrom:menu==='agenda'?calendarBack:menu==='review'?reportBack:menu==='reset'?'pause':'';
+  dismiss();
+  if(restore==='pause')pause();
+  if(restore==='result')result(lastOutcome);
+}
+function result(outcome=''){
+  lastOutcome=outcome;
+  const end=state.phase==='dayEnd',success=state.phase==='won';
+  const review=state.annualReview,final=review.final,ax=state.ax;
+  const caption=final?(success?'연말 고과 · 목표 달성':'연말 고과 · 목표 미달'):end?state.month+'월 업무 마감':state.month+'월 · 캠페인 중단';
+  const body=openPanel('result',ax.discipline===3&&!final?'내부 인사위 결정 · 사업 중단':caption,false);
+  panel.dataset.result=final?(success?'win':'low'):end?'next':'loss';
+  panel.querySelector('.gameTitle').textContent=document.title+' · '+state.season+'분기';
+  if(final||end){
+    summary(body,review,final?'12월 확정 고과':state.month+'월 말 전망');
+    if(final){
+      const conclusion=success?'“드디어 AI가 일을 줄였어요. 팀장님, 오늘 같이 퇴근해요!”':ax.discipline>=2?'“점검단 지적 뒤에 내부 인사위까지… 검토 기록부터 챙겼어야 했어요.”':ax.overtime>=55?'“자동화 실적은 늘었는데 왜 막차 시간표가 닳았죠?”':'“도입 보고서는 두꺼운데, 줄어든 일을 더 보여 줘야겠어요.”';
+      para(body,conclusion,'finalQuote');
+    }
+    if(ax.discipline>(state.monthHistory.at(-2)?.ax.discipline||0))inspectionNotice(body);
+    monthRows(body,final?state.stats:state.monthHistory.at(-1));
+    const previous=state.monthHistory.at(-2)?.annualReview;
+    bars(body,review,previous);
+    if(final){
+      facts(body,ax);
+      block(body,'sectionLine','h3','1월부터 12월까지 · 고과 점수');
+      historyChart(body);
+      if(review.grade!=='S')targetChecklist(body,review,ax);
+    }else{
+      const next=advanceDay(state);
+      const delta=ax.verifiedWins-(state.monthHistory.at(-2)?.ax.verifiedWins||0);
+      para(body,'이번 달 검증 '+delta+'건 · 누적 '+ax.verifiedWins+'건　야근 '+ax.overtime+'　보안 위험 '+ax.securityRisk,'recap');
+      if(outcome)para(body,outcome,'handover');
+      para(body,'다음 달 · '+next.monthTitle+'\n'+next.briefing,'hintBox');
+    }
+  }else{
+    const reason=ax.discipline===3?'가상 보안점검단 지적 후 '+state.endReason+'. 다음엔 반출 승인과 검증 기록을 챙겨 보세요.':state.endReason||'팀이 업무를 이어갈 수 없어 캠페인을 마칩니다.';
+    speech(body,reason,0,true);
+    const tip=ax.discipline===3?'점검단은 지적만 하고, 징계는 가상 기관 내부 인사위가 정합니다.':state.meters.stress>=100?'한 사람에게 검토가 몰렸어요. 실증이나 숙련된 팀원의 도움을 활용하세요.':state.meters.trust<=0?'잘못된 답변과 성과 과장을 줄이고 근거를 기록하세요.':state.meters.budget<=0?'지원 비용을 아끼려면 먼저 팀원과 함께 검토하세요.':'밀린 일을 함께 검토하고 다음 마감까지 남은 시간을 확인하세요.';
+    para(body,tip+' 연말 전 중단으로 고과는 미확정입니다.','hintBox');
+    monthRows(body,state.stats);facts(body,ax);
+  }
+  para(body,'가상 평가 · 실제 인사 기준과 무관　'+modes[state.difficulty]+' #'+state.seed,'finePrint');
+  const actions=block(body,'reportActions');
+  button(actions,'달력',agendaPanel);
+  if(end)button(actions,'▶　'+(state.month+1)+'월 시작',()=>setGame(advanceDay(state),false),'primary');
+  else button(actions,'↻　같은 시드로 재도전',retry,'primary');
+  if(!end)button(actions,'처음으로',preview);
+  showPanel();
+}
+$('#pause').onclick=pause;
+$('#help').onclick=help;
+panel.oncancel=e=>{e.preventDefault();back()};
+window.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(panel.open){
+    if(menu==='choice'&&!e.repeat&&/^[123]$/.test(e.key))choose(Number(e.key)-1);
+    return;
+  }
+  if(!(e.target instanceof HTMLInputElement)&&(e.code==='KeyC'||e.code==='KeyR')){
+    e.preventDefault();if(!e.repeat)(e.code==='KeyC'?agendaPanel:reviewPanel)();return;
+  }
+  if(view==='start'){
+    if(e.key==='Enter'&&!e.repeat&&!(e.target instanceof HTMLButtonElement))begin();
+    return;
+  }
+  if(!active())return;
+  if(keys[e.code]){e.preventDefault();if(!e.repeat)press(keys[e.code],e.code);return}
+  if(e.key==='Escape'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)pause();return}
+  if(e.code==='Space'||e.code==='KeyE'){
+    if(e.code==='Space'&&e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible'))return;
+    e.preventDefault();if(!e.repeat)interact();
+  }
+});
+window.addEventListener('keyup',e=>release(e.code));
+window.addEventListener('blur',()=>{clearMovement();if(active())pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active())pause()});
+window.addEventListener('resize',()=>{prompt.dataset.live='';hud()});
+let lastHud=0;
+function frame(now){
+  // Avoid redrawing the entire pixel floor on every refresh of high-Hz displays.
+  if(now-prevTime<30){requestAnimationFrame(frame);return}
+  const dt=Math.max(0,Math.min(250,now-prevTime));prevTime=now;
+  if(!panel.open){
+    animationTime+=dt;
+    if(active()){
+      update(tick(state,dt));
+      if(active()&&animationTime>=nextStep){
+        const dir=buffered||held.at(-1)?.dir||route.shift();buffered='';
+        if(dir)walk(dir);
+      }
+      if(animationTime-lastHud>90){hud();lastHud=animationTime}
+    }else if(view==='start')cover($('#cover'),reduced.matches?500:animationTime);
+    updateWire();
+    if(animationTime>=toastUntil)$('#toast').hidden=true;
+    scene.draw(state,{t:animationTime,numbers,limits,selected,route,urgent,preview:view==='start',reduced:reduced.matches});
+  }
+  requestAnimationFrame(frame);
+}
+preview();
+requestAnimationFrame(frame);
+</script>
+</body></html>
