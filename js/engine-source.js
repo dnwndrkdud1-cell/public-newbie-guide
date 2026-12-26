@@ -1,0 +1,1 @@
+export const ENGINE_SOURCE = {"kind":"real","path":"engine/src/index.js","version":"1.0.3","syncedAt":"2026-12-26T13:10:02.6988899Z","digest":"8855e56e5a7ca92e5681316b4629cbb7a634292d31678635d755a063e2acabf1"};

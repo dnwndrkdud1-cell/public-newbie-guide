@@ -1,0 +1,205 @@
+{
+  "kind": "real",
+  "from": "01_ENGINE",
+  "engineVersion": "1.0.3",
+  "schemaVersion": 1,
+  "syncedAt": "2026-12-26T13:10:02.6988899Z",
+  "digest": "8855e56e5a7ca92e5681316b4629cbb7a634292d31678635d755a063e2acabf1",
+  "files": [
+    {
+      "path": "src/artifacts.js",
+      "sha256": "52d0d8d0f091422fc008281ea97b78a7362c1332e5e01f9aadf3e17f136dc5b8",
+      "bytes": 25933
+    },
+    {
+      "path": "src/candidates.js",
+      "sha256": "847f9ecefec4cd622c4ef2459715c4eff19136fbc6a17ce00f90ace2f220eefe",
+      "bytes": 10175
+    },
+    {
+      "path": "src/choices.js",
+      "sha256": "09ed25a9e864812abf3d0bc6093d716d0cc9ca7a7a543f73bf9be413570e21e0",
+      "bytes": 11561
+    },
+    {
+      "path": "src/crisis.js",
+      "sha256": "044d120d514e1966fc6961138fed76380917266924ee3ab2781c9ffad9e334a5",
+      "bytes": 4180
+    },
+    {
+      "path": "src/decision.js",
+      "sha256": "6d9e4b4584d000b0b566486f04e9821be0155d5ff08ec3ae963c435614a8e51a",
+      "bytes": 12058
+    },
+    {
+      "path": "src/engine.js",
+      "sha256": "afe23d7bf3508dc5308f585f674ac57e56145680bf311dd2103dee9a5a2bca05",
+      "bytes": 10212
+    },
+    {
+      "path": "src/errors.js",
+      "sha256": "97b6d077f73ee6e60435bca6ec7e726c76e571d50ff422e37e076372e4129555",
+      "bytes": 2624
+    },
+    {
+      "path": "src/hindsight.js",
+      "sha256": "f1079580264c80770b2fdaea161f09a00fe5fe8ca23e5f9bf1cf325b01d63a22",
+      "bytes": 7398
+    },
+    {
+      "path": "src/index.js",
+      "sha256": "7107b66ec83cb31d2332bdd191e0877fac4b93685507eb43009e356445398a8a",
+      "bytes": 2603
+    },
+    {
+      "path": "src/issues.js",
+      "sha256": "db2dcf53a966da0155fb6f8f6c266d9cce0811d7e0e8505d4464094330057d69",
+      "bytes": 6681
+    },
+    {
+      "path": "src/ledger.js",
+      "sha256": "2f727b13c54bf3f463a1994e12c2064139e94183bf69e0676519e97f58f17ccc",
+      "bytes": 3821
+    },
+    {
+      "path": "src/lines.js",
+      "sha256": "df3a64f99336677b43ac892a82fb9646aa276158389ee040a9156d5a14e92654",
+      "bytes": 513
+    },
+    {
+      "path": "src/pipeline.js",
+      "sha256": "03b0c67094aaf03be424d35f4cee251ec1018deb7f4028c3c173c87bdb20cf54",
+      "bytes": 2800
+    },
+    {
+      "path": "src/policies.js",
+      "sha256": "cdbe75bee45560f7232e5916f198a7e9a86132716cbb10eb004f8834c54dc5bb",
+      "bytes": 6566
+    },
+    {
+      "path": "src/replay.js",
+      "sha256": "a6f6b337e2998b934b29b61835f60a3313726d0151c42de0b0c106c30a039503",
+      "bytes": 8560
+    },
+    {
+      "path": "src/rng.js",
+      "sha256": "c74fdc93d91a9b4c3c99320fd5d2678852d7bd2ae75f4d65f0a1e3deeaacf263",
+      "bytes": 1804
+    },
+    {
+      "path": "src/rules.js",
+      "sha256": "b6e8435f060db7f8cc431bdc52d206adc2fd33740398d11b26f1b7e52dbd2a86",
+      "bytes": 5984
+    },
+    {
+      "path": "src/save.js",
+      "sha256": "27ebc317728a083f3e105307c5f03211c2c26bd77098658e8a08223e08cab679",
+      "bytes": 5633
+    },
+    {
+      "path": "src/schedule.js",
+      "sha256": "81650e908f5ac955c270395fa2682a0717cf517e7862441887a50a00996d9dac",
+      "bytes": 10408
+    },
+    {
+      "path": "src/score.js",
+      "sha256": "97fcba6b51ec30e6b3584abd17597d87c184b02550feb5c4a2578da8f20fa113",
+      "bytes": 7121
+    },
+    {
+      "path": "src/summary.js",
+      "sha256": "fc2ab72cf32d9d77e2f3a5a315bbfbcb8649c06faa853b65d50d08f90e5f2219",
+      "bytes": 12748
+    },
+    {
+      "path": "src/tips.js",
+      "sha256": "6d6c52093e02e553de11f80e4c4c3365e59b96c2cd480ec6c85817eae468d19d",
+      "bytes": 2819
+    },
+    {
+      "path": "src/util.js",
+      "sha256": "f0ac09ccdd1ceab9e60f4388e3429182ef203c30e8eabc45406f00238317b1fd",
+      "bytes": 2650
+    },
+    {
+      "path": "src/version.js",
+      "sha256": "20e371ef5e75698aa0a4423c78ad5df06f1fba67b11cbcaecbcaa45c819bb748",
+      "bytes": 120
+    },
+    {
+      "path": "src/view.js",
+      "sha256": "b724588f8e2cb0f9ce6e6d031a5a4e4708caf63363c55ec13b262e24e81969e2",
+      "bytes": 3183
+    },
+    {
+      "path": "src/weekly.js",
+      "sha256": "e5bb88c3a96164ae083150d32120c72e2851aac5bc915dc9b510adcac27357e8",
+      "bytes": 5050
+    },
+    {
+      "path": "src/work.js",
+      "sha256": "3aef2556a36d35c8861a6d7d2a26641a507deac3dbc9cb68fe3623dad348c59f",
+      "bytes": 8999
+    },
+    {
+      "path": "data/actions.js",
+      "sha256": "5f0204eb69cb735f0eb9114a1768680c76f623765c1f4e785fbee1e9017af34f",
+      "bytes": 41763
+    },
+    {
+      "path": "data/balance.js",
+      "sha256": "147986d7f5f7c397005c39fb426379fc37dfa5fdf46ba7d5a8df6a0db678d267",
+      "bytes": 12173
+    },
+    {
+      "path": "data/candidates.js",
+      "sha256": "a3306723fe972c253a92509171dec0066eead00b2103467641fe7f1bd4282609",
+      "bytes": 38493
+    },
+    {
+      "path": "data/clues.js",
+      "sha256": "628fe1c1a951ab1c779a50757fcc5f6b7b3ccde33d76139d4344c88b4b487091",
+      "bytes": 17851
+    },
+    {
+      "path": "data/endings.js",
+      "sha256": "db817d994aa5748aea3591cc3a99e5ce04eb8ac6ead4e4a83687680841de69d4",
+      "bytes": 9340
+    },
+    {
+      "path": "data/events-paper.js",
+      "sha256": "32c4fa67129ede7d201a3ff1df4e2fbd7c302fdfb64706b81f1cc959f7cde810",
+      "bytes": 57045
+    },
+    {
+      "path": "data/events-people.js",
+      "sha256": "7f84e31c3cccead090c6b0d7c51345d062940e08bfa269b20ebd273ac63517ba",
+      "bytes": 89767
+    },
+    {
+      "path": "data/events.js",
+      "sha256": "fb8410d8634621f0c2d93bcd3ae3025e21cd71479710fff6bbe8ca9401a8e3dc",
+      "bytes": 1880
+    },
+    {
+      "path": "data/feedback.js",
+      "sha256": "0e1737f828217bd297ec0124ca3ac41f1801440f3b93d803f7abe9c2d7209191",
+      "bytes": 24618
+    },
+    {
+      "path": "data/glossary.js",
+      "sha256": "b9efd8c7d95f28d32f4817c7d57743a78dc55dedc6f902e2333884feabbddc97",
+      "bytes": 3525
+    },
+    {
+      "path": "data/policies.js",
+      "sha256": "a6394951ec47ba50f6086665b877ba7ffdbe61d619404806a474fb6a938eaa4d",
+      "bytes": 4479
+    },
+    {
+      "path": "data/rules.js",
+      "sha256": "412e82fbe9c45099780e77ece718f13c8c2e78c0264a572d047b4b9eff03b4b2",
+      "bytes": 10063
+    }
+  ]
+}
